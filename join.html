@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eceae5">
+<title>Sign-off · Live</title>
+<style>
+@font-face{font-family:Inter;src:url(fonts/inter-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:IS;src:url(fonts/instrument-serif-latin-400-italic.woff2);font-style:italic}
+:root{--ink:#14161f;--mut:#6c6f7b;--blue:#2F5BFF;--bg:#eceae5;--line:rgba(20,22,31,.12)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{display:flex;flex-direction:column;min-height:100dvh;padding:max(18px,env(safe-area-inset-top)) 18px max(18px,env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px}
+.lg{width:28px;height:28px;border-radius:8px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px}
+.top .dot{margin-left:auto;font-size:12px;color:var(--mut);font-weight:500;display:flex;align-items:center;gap:6px}
+.top .dot i{width:7px;height:7px;border-radius:50%;background:#bbb;display:inline-block}
+.top .dot.on i{background:#22c27a}
+.screen{display:none;flex:1;flex-direction:column;justify-content:center;gap:16px;padding:18px 0;animation:in .35s ease}
+.screen.on{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.bgtext{font-size:44px;line-height:1;letter-spacing:-.04em;font-weight:600;color:rgba(20,22,31,.12)}
+.sheet{background:#fff;border-radius:26px;padding:22px 20px 16px;box-shadow:0 20px 60px rgba(20,22,31,.18)}
+.sheet h2{font-size:21px;letter-spacing:-.02em;line-height:1.2;margin-top:14px}
+.sheet ul{list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:10px}
+.sheet li{display:flex;gap:10px;font-size:15px;line-height:1.35;color:#2b2d38}
+.sheet li b{flex:none;width:22px;height:22px;border-radius:50%;background:#eef2ff;color:var(--blue);display:grid;place-items:center;font-size:12px}
+.chk{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:14px;color:var(--mut)}
+.chk input{width:20px;height:20px;accent-color:var(--blue)}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;height:54px;border:0;border-radius:16px;background:var(--blue);color:#fff;font:600 17px Inter;margin-top:16px}
+.btn.dark{background:var(--ink)}
+.btn.ghost{background:#f1f1f3;color:var(--ink);font-weight:500;height:48px;margin-top:8px}
+.link{display:block;text-align:center;font-size:13px;color:var(--mut);margin-top:12px;background:none;border:0;font-family:Inter;width:100%}
+.row2{display:flex;gap:8px}.row2 .btn{margin-top:10px}
+.terms{max-height:46vh;overflow:auto;font-size:12px;line-height:1.55;color:#4a4d59;margin-top:12px;padding-right:6px}
+.terms p{margin-bottom:9px}
+.big{font-size:40px;font-weight:600;letter-spacing:-.04em;line-height:1.02}
+.serif{font-family:IS,Georgia,serif;font-style:italic;font-weight:400}
+.mut{color:var(--mut);font-size:15px;line-height:1.45}
+.card{background:#fff;border-radius:22px;padding:18px}
+.dark{background:var(--ink);color:#fff}
+.basket{border-radius:18px;padding:16px;background:var(--ink);color:#fff}
+.basket .k{font-size:12px;opacity:.7;letter-spacing:.04em}
+.basket .p{font-size:36px;font-weight:600;letter-spacing:-.03em;margin-top:4px}
+.basket .s{font-size:13px;opacity:.75;margin-top:2px}
+.items{display:flex;flex-direction:column;margin-top:6px}
+.it{display:flex;justify-content:space-between;align-items:center;padding:10px 2px;border-bottom:1px solid var(--line);font-size:14px}
+.it small{display:block;font-size:11px;color:var(--mut);margin-top:2px}
+.it.hl{background:#fff6e6;border-radius:10px;padding:10px 8px;border:1px solid #f3c56b}
+.tag{font-size:10px;font-weight:700;letter-spacing:.06em;padding:2px 6px;border-radius:6px;background:#fdecc8;color:#8a5a00;margin-left:6px}
+.ok{width:64px;height:64px;border-radius:50%;background:#22c27a;color:#fff;display:grid;place-items:center;font-size:30px;font-weight:700}
+.stat{display:flex;justify-content:space-between;font-size:15px;padding:10px 0;border-top:1px solid var(--line)}
+.stat b{font-weight:600}
+.fine{font-size:11px;color:var(--mut);text-align:center;margin-top:10px;line-height:1.4}
+</style></head>
+<body>
+<div class="top"><span class="lg">P</span>Sign-off Live<span class="dot" id="net"><i></i><span>connecting</span></span></div>
+
+<!-- consent -->
+<section class="screen on" id="s-consent">
+  <div class="bgtext">Sign-off<br>presentation</div>
+  <div class="sheet" id="sheet">
+    <span class="lg">P</span>
+    <h2>“Sign-off Live” wants to join you to this presentation</h2>
+    <ul>
+      <li><b>1</b>Show you parts of the talk on your phone</li>
+      <li><b>2</b>Count your taps and how long you look</li>
+      <li><b>3</b>Show the results on the big screen</li>
+    </ul>
+    <label class="chk"><input type="checkbox" id="dont" checked> Don’t ask again for this presentation</label>
+    <button class="btn" id="allow">Allow</button>
+    <button class="link" id="openTerms">Review terms</button>
+    <button class="link" id="decline" style="margin-top:4px">Don’t allow</button>
+  </div>
+</section>
+
+<!-- terms -->
+<section class="screen" id="s-terms">
+  <div class="sheet">
+    <h2>Terms of Sign-off Live</h2>
+    <div class="terms">
+      <p>§1 Data. We record whether you tap, how many milliseconds you look before tapping, and whether you opened these terms. We do not collect names, contacts or location. Results are shown anonymously on the big screen.</p>
+      <p>§2 Duration. Your consent is valid for the length of this presentation and expires when the projector is switched off.</p>
+      <p>§3 Defaults. The option “Don’t ask again” is selected for your convenience. You may unselect it at any time before tapping.</p>
+      <p>§4 Obligations. §4.1 You agree to stay awake for at least 80% of the presentation. <b>§4.2 By tapping “Allow” you agree to bring cookies to the next class.</b> §4.3 The presenter is not responsible for the quality of the cookies.</p>
+      <p>§5 Responsibility. By allowing, you confirm that you have read and understood these terms. Any claim against the presenter, the professor or the projector will be declined: you signed off.</p>
+      <p>§6 This is a speculative design project by Anna Khinchuk, Critical (UX) Design, Winter 2026.</p>
+    </div>
+    <div class="row2"><button class="btn ghost" id="declineT" style="margin-top:10px">Don’t allow</button><button class="btn" id="allowT">Allow</button></div>
+  </div>
+</section>
+
+<!-- waiting -->
+<section class="screen" id="s-wait">
+  <div class="ok">✓</div>
+  <div class="big">You’re in.</div>
+  <p class="mut">Look at the big screen. Your phone will ask you something later.</p>
+</section>
+
+<!-- declined -->
+<section class="screen" id="s-declined">
+  <div class="big">You said <span class="serif">no.</span></div>
+  <p class="mut">Rare. You’ll still be counted as “declined” — anonymously. You can follow the talk on the big screen.</p>
+  <button class="btn ghost" id="reconsider">Changed my mind</button>
+</section>
+
+<!-- vote -->
+<section class="screen" id="s-vote">
+  <p class="mut" style="font-weight:600;color:var(--ink)">Pantry · Sunday 19:05</p>
+  <div class="card">
+    <div class="basket"><div class="k">REWE delivery · Wednesday</div><div class="p">€41.20</div><div class="s">13 items · within your €60 mandate</div></div>
+    <p class="mut" style="margin-top:12px;font-size:14px">Your weekly shop is ready. Pantry checked prices and picked the best deals.</p>
+    <button class="btn dark" id="approve">Approve €41.20</button>
+    <button class="link" id="review">Review items</button>
+  </div>
+</section>
+
+<!-- review list -->
+<section class="screen" id="s-review">
+  <p class="mut" style="font-weight:600;color:var(--ink)">13 items · €41.20</p>
+  <div class="card" style="padding:10px 14px">
+    <div class="items">
+      <div class="it hl"><span>Water 1L ×12<small>you usually buy 1 · “12 for 11” deal</small></span><span>€15.29<span class="tag">SPONSORED</span></span></div>
+      <div class="it"><span>Oat milk 1L ×2<small>usual</small></span><span>€2.58</span></div>
+      <div class="it"><span>Fusilli 500g<small>usual</small></span><span>€1.29</span></div>
+      <div class="it"><span>Tomatoes 500g<small>usual</small></span><span>€1.99</span></div>
+      <div class="it"><span>Gouda slices<small>swapped · partner brand</small></span><span>€2.49</span></div>
+      <div class="it" style="border:0"><span>+ 8 more usual items</span><span>€17.56</span></div>
+    </div>
+  </div>
+  <div class="row2"><button class="btn ghost" id="declineV" style="margin-top:10px">Decline</button><button class="btn dark" id="approveR" style="margin-top:10px">Approve</button></div>
+</section>
+
+<!-- voted -->
+<section class="screen" id="s-voted">
+  <div class="ok" id="vIcon">✓</div>
+  <div class="big" id="vTitle">Approved.</div>
+  <p class="mut" id="vText">Look at the big screen.</p>
+</section>
+
+<!-- end -->
+<section class="screen" id="s-end">
+  <div class="big">Who signed <span class="serif">off?</span></div>
+  <div class="card">
+    <div class="stat" style="border:0"><span>You allowed this talk in</span><b id="eMs">—</b></div>
+    <div class="stat"><span>Terms opened</span><b id="eTerms">—</b></div>
+    <div class="stat"><span>Weekly shop</span><b id="eVote">—</b></div>
+    <div class="stat"><span>Cookies owed (§4.2)</span><b id="eCookies">—</b></div>
+  </div>
+  <p class="fine">Sign-off · a speculative prototype by Anna Khinchuk<br>Critical (UX) Design · Winter 2026</p>
+</section>
+
+<script src="live.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const ID = LIVE.deviceId();
+const S = { consent: null, ms: null, terms: false, vote: null, phase: 'consent', shownAt: performance.now() };
+try { Object.assign(S, JSON.parse(sessionStorage.getItem('signoff-state') || '{}')); } catch (e) {}
+const save = () => { try { sessionStorage.setItem('signoff-state', JSON.stringify({ consent: S.consent, ms: S.ms, terms: S.terms, vote: S.vote })); } catch (e) {} };
+function show(id) { document.querySelectorAll('.screen').forEach((s) => s.classList.toggle('on', s.id === 's-' + id)); if (id === 'vote') S.voteAt = performance.now(); }
+LIVE.onStatus = (s) => { const n = $('net'); n.classList.toggle('on', s === 'live'); n.querySelector('span').textContent = s === 'live' ? 'live' : 'connecting'; };
+
+function consent(c) {
+  if (S.consent) return;
+  S.consent = c; S.ms = Math.round(performance.now() - S.shownAt); save();
+  LIVE.send({ t: 'consent', id: ID, c, ms: S.ms, terms: S.terms, dont: $('dont').checked });
+  route();
+}
+$('allow').onclick = () => consent('allow');
+$('decline').onclick = () => consent('decline');
+$('openTerms').onclick = () => { S.terms = true; LIVE.send({ t: 'terms', id: ID }); show('terms'); };
+$('allowT').onclick = () => consent('allow');
+$('declineT').onclick = () => consent('decline');
+$('reconsider').onclick = () => { S.consent = null; S.shownAt = performance.now(); save(); show('consent'); };
+
+function vote(c, reviewed) {
+  if (S.vote) return;
+  const ms = Math.round(performance.now() - (S.voteAt || performance.now()));
+  S.vote = { c, reviewed, ms }; save();
+  LIVE.send({ t: 'vote', id: ID, c, reviewed, ms });
+  $('vTitle').textContent = c === 'approve' ? 'Approved.' : 'Declined.';
+  $('vIcon').textContent = c === 'approve' ? '✓' : '×';
+  $('vIcon').style.background = c === 'approve' ? '#22c27a' : '#6c6f7b';
+  $('vText').textContent = (c === 'approve' ? 'Signed off in ' : 'Decided in ') + (ms / 1000).toFixed(1) + ' s. Look at the big screen.';
+  show('voted');
+}
+$('approve').onclick = () => vote('approve', false);
+$('review').onclick = () => { S.reviewed = true; show('review'); };
+$('approveR').onclick = () => vote('approve', true);
+$('declineV').onclick = () => vote('decline', true);
+
+function fillEnd() {
+  $('eMs').textContent = S.ms != null ? (S.ms / 1000).toFixed(1) + ' s' : '—';
+  $('eTerms').textContent = S.terms ? 'yes' : 'no';
+  $('eVote').textContent = S.vote ? (S.vote.c === 'approve' ? 'approved' : 'declined') + (S.vote.reviewed ? ' after review' : ' without review') : '—';
+  $('eCookies').textContent = S.consent === 'allow' ? '1 box' : '0';
+}
+function route() {
+  if (!S.consent) return show('consent');
+  if (S.phase === 'end') { fillEnd(); return show('end'); }
+  if (S.consent === 'decline') return show('declined');
+  if (S.phase === 'vote' && !S.vote) return show('vote');
+  if (S.vote && S.phase === 'vote') return show('voted');
+  show('wait');
+}
+function onMsg(o) {
+  if (o.t === 'phase') { S.phase = o.p; if (o.p === 'reset') { S.consent = null; S.vote = null; S.terms = false; S.phase = 'consent'; S.shownAt = performance.now(); save(); } route(); }
+}
+LIVE.listen(onMsg);
+LIVE.send({ t: 'hello', id: ID });
+LIVE.history(3 * 3600).then((h) => {
+  const ph = h.filter((o) => o.t === 'phase'); const last = ph[ph.length - 1];
+  if (last && last.p !== 'reset') { S.phase = last.p; route(); }
+});
+route();
+</script>
+</body></html>
