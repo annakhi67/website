@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign-off · Final presentation · Anna Khinchuk</title>
+<style>
+@font-face{font-family:Inter;src:url(fonts/inter-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:IS;src:url(fonts/instrument-serif-latin-400-italic.woff2);font-style:italic}
+@font-face{font-family:ISN;src:url(fonts/instrument-serif-latin-400-normal.woff2)}
+:root{--ink:#14161f;--mut:#6c6f7b;--blue:#2F5BFF;--bg:#eceae5;--card:#fff;--line:rgba(20,22,31,.12);--red:#e5484d;--green:#22c27a}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:var(--bg);overflow:hidden;font-family:Inter,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
+.slide{position:absolute;inset:0;padding:110px 130px 130px;display:flex;flex-direction:column;justify-content:center;opacity:0;visibility:hidden;transition:opacity .55s ease,transform .7s cubic-bezier(.2,.8,.2,1);transform:translateY(24px)}
+.slide.on{opacity:1;visibility:visible;transform:none}
+.slide.dark{background:var(--ink);color:#fff}
+.kick{font-size:20px;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);font-weight:600;display:flex;gap:14px;align-items:center}
+.kick::before{content:"";width:30px;height:2px;background:currentColor}
+.dark .kick{color:#8fa8ff}
+h1{font-size:150px;line-height:.92;letter-spacing:-.05em;font-weight:600}
+h2{font-size:92px;line-height:.98;letter-spacing:-.045em;font-weight:600;margin-top:26px}
+h3{font-size:36px;letter-spacing:-.02em;font-weight:600}
+.serif{font-family:IS,Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+.lead{font-size:32px;line-height:1.42;color:#3a3d49;max-width:1180px;margin-top:30px}
+.dark .lead{color:rgba(255,255,255,.72)}
+.mut{color:var(--mut)}
+.w{display:inline-block;opacity:0;transform:translateY(.35em);filter:blur(8px)}
+.slide.on .w{animation:wIn .8s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes wIn{to{opacity:1;transform:none;filter:none}}
+.rise{opacity:0;transform:translateY(22px)}
+.slide.on .rise{animation:rIn .8s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes rIn{to{opacity:1;transform:none}}
+.card{background:var(--card);border-radius:28px;border:1px solid var(--line)}
+.foot{position:absolute;left:130px;right:130px;bottom:48px;display:flex;justify-content:space-between;font-size:18px;color:var(--mut)}
+.dark .foot{color:rgba(255,255,255,.45)}
+/* chrome */
+#bar{position:fixed;left:0;bottom:0;height:4px;background:var(--blue);transition:width .5s ease;z-index:20}
+#auto{position:fixed;left:0;top:0;height:4px;background:var(--green);width:0;z-index:20}
+#hint{position:fixed;right:18px;bottom:14px;font:500 13px Inter;color:rgba(20,22,31,.35);z-index:20}
+#net{position:fixed;right:18px;top:14px;font:500 13px Inter;color:rgba(20,22,31,.4);z-index:20;display:flex;gap:7px;align-items:center}
+#net i{width:8px;height:8px;border-radius:50%;background:#bbb}#net.on i{background:var(--green)}
+#help{position:fixed;inset:0;background:rgba(20,22,31,.86);color:#fff;z-index:50;display:none;place-items:center;font-size:20px;line-height:1.9}
+#help.on{display:grid}#help b{display:inline-block;min-width:110px;color:#8fa8ff}
+/* title */
+.t-grid{display:grid;grid-template-columns:1fr 470px;gap:80px;height:100%;align-items:center}
+.qr{background:#fff;border-radius:34px;padding:34px;text-align:center;box-shadow:0 40px 100px rgba(20,22,31,.12)}
+.qr img{width:340px;height:340px;display:block;margin:0 auto}
+.qr .u{font-size:19px;color:var(--mut);margin-top:16px}
+.qr .c{display:flex;justify-content:center;gap:26px;margin-top:20px;font-size:22px;font-weight:600}
+.qr .c span{display:flex;flex-direction:column;align-items:center}
+.qr .c small{font-size:14px;color:var(--mut);font-weight:500}
+/* gesture dividers */
+.g-wrap{display:grid;grid-template-columns:1fr 760px;gap:90px;height:100%;align-items:center}
+.g-no{font-size:22px;color:var(--mut);font-weight:600;letter-spacing:.04em}
+.g-title{font-size:150px;line-height:.9;letter-spacing:-.055em;font-weight:600;margin-top:18px}
+.g-sub{font-size:30px;color:var(--mut);margin-top:26px;line-height:1.4}
+.g-do{margin-top:44px;display:inline-flex;align-items:center;gap:14px;font-size:24px;font-weight:600;padding:16px 26px;border-radius:40px;background:rgba(47,91,255,.1);color:var(--blue)}
+.g-do.done{background:rgba(34,194,122,.14);color:#138a55}
+.ladder{position:absolute;left:130px;right:130px;bottom:56px;display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.ladder div{border-top:3px solid var(--line);padding-top:12px;font-size:18px;color:var(--mut);display:flex;justify-content:space-between}
+.ladder div.cur{border-color:var(--blue);color:var(--ink);font-weight:600}
+.ladder div.did{border-color:var(--ink);color:var(--ink)}
+.ladder b{font-weight:600}
+#sigpad{width:760px;height:430px;background:#fff;border-radius:30px;border:1px solid var(--line);position:relative;cursor:crosshair;touch-action:none}
+#sigpad canvas{position:absolute;inset:0;width:100%;height:100%}
+#sigpad .line{position:absolute;left:60px;right:60px;bottom:110px;border-bottom:2px dashed rgba(20,22,31,.25)}
+#sigpad .x{position:absolute;left:46px;bottom:118px;font-size:38px;color:rgba(20,22,31,.35)}
+#sigpad .cap{position:absolute;left:60px;bottom:60px;font-size:18px;color:var(--mut)}
+.phone{width:400px;height:800px;border-radius:64px;background:#111;padding:16px;margin:0 auto;box-shadow:0 40px 100px rgba(20,22,31,.25)}
+.phone .scr{width:100%;height:100%;border-radius:50px;background:#fff;display:flex;flex-direction:column;padding:70px 26px 34px;position:relative;overflow:hidden}
+.phone .scr .k{font-size:15px;color:var(--mut);font-weight:600}
+.phone .bk{margin-top:14px;border-radius:22px;background:var(--ink);color:#fff;padding:22px}
+.phone .bk small{font-size:14px;opacity:.7}
+.phone .bk div{font-size:48px;font-weight:600;letter-spacing:-.03em;margin-top:4px}
+.phone .rows{margin-top:16px;font-size:17px}
+.phone .rows p{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+.tapbtn{margin-top:auto;height:70px;border-radius:20px;background:var(--ink);color:#fff;font:600 22px Inter;border:0;cursor:pointer;position:relative;overflow:hidden}
+.tapbtn .rp{position:absolute;border-radius:50%;background:rgba(255,255,255,.35);transform:scale(0);animation:rp .6s ease-out forwards;pointer-events:none}
+@keyframes rp{to{transform:scale(6);opacity:0}}
+.phone .tiny{font-size:13px;color:var(--mut);text-align:center;margin-top:10px;text-decoration:underline}
+.browser{width:760px;height:500px;border-radius:22px;background:#fff;border:1px solid var(--line);box-shadow:0 40px 100px rgba(20,22,31,.18);overflow:hidden;position:relative}
+.browser .tb{height:54px;background:#f1f1f3;display:flex;align-items:center;gap:10px;padding:0 18px}
+.browser .tb i{width:13px;height:13px;border-radius:50%;background:#ddd}
+.browser .tb .url{margin-left:20px;flex:1;height:32px;border-radius:16px;background:#fff;font-size:15px;color:var(--mut);display:flex;align-items:center;padding:0 16px}
+.browser .tb .pp{width:32px;height:32px;border-radius:9px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700}
+.browser .pg{padding:40px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.browser .pg div{height:120px;border-radius:14px;background:#f4f4f6}
+.perm{position:absolute;right:20px;top:66px;width:400px;background:#fff;border-radius:20px;box-shadow:0 24px 70px rgba(20,22,31,.28);padding:22px}
+.perm h4{font-size:21px;letter-spacing:-.01em;display:flex;gap:12px;align-items:center}
+.perm h4 span{width:32px;height:32px;border-radius:9px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:16px}
+.perm .r{display:flex;justify-content:space-between;font-size:16px;padding:9px 0;border-bottom:1px solid var(--line)}
+.perm label{display:flex;gap:10px;align-items:center;font-size:15px;margin-top:14px}
+.perm label input{width:18px;height:18px;accent-color:var(--blue)}
+.perm .bs{display:flex;gap:10px;margin-top:18px}
+.perm button{flex:1;height:48px;border-radius:12px;border:0;font:600 17px Inter;cursor:pointer}
+.perm .a{background:var(--blue);color:#fff}.perm .b{background:#f1f1f3;color:var(--ink)}
+.cam{width:620px;height:620px;border-radius:50%;overflow:hidden;position:relative;margin:0 auto;background:#20222c;box-shadow:0 40px 100px rgba(20,22,31,.25)}
+.cam video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);filter:saturate(.8)}
+.cam .ring{position:absolute;inset:0;border-radius:50%;border:10px solid rgba(255,255,255,.25)}
+.cam .meter{position:absolute;left:50%;top:50%;width:16px;height:160px;margin:-80px 0 0 -8px;border-radius:10px;background:rgba(255,255,255,.18);overflow:hidden}
+.cam .meter i{position:absolute;left:0;right:0;top:50%;height:16px;margin-top:-8px;border-radius:10px;background:#fff;transition:transform .05s linear}
+.cam .msg{position:absolute;left:0;right:0;bottom:70px;text-align:center;color:#fff;font-size:24px;font-weight:600}
+.cam.ok{box-shadow:0 0 0 14px var(--green),0 40px 100px rgba(20,22,31,.25)}
+.void{width:620px;height:620px;border-radius:50%;margin:0 auto;border:2px dashed rgba(20,22,31,.2);display:grid;place-items:center;font-size:24px;color:var(--mut);position:relative}
+.void svg{position:absolute;inset:-2px}
+/* content */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:80px;margin-top:60px}
+.tl{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:70px}
+.tl .card{padding:26px;min-height:330px;display:flex;flex-direction:column;gap:14px}
+.tl .d{font-size:18px;font-weight:600;color:var(--blue)}
+.tl p{font-size:22px;line-height:1.4}
+.tl small{font-size:15px;color:var(--mut);margin-top:auto}
+.world{display:grid;grid-template-columns:560px 1fr;gap:80px;height:100%;align-items:center}
+.world img{width:560px;height:840px;object-fit:cover;object-position:top;border-radius:20px;box-shadow:0 30px 80px rgba(20,22,31,.18)}
+.terms4{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:44px}
+.terms4 .card{padding:26px}
+.terms4 b{font-size:26px;display:block;letter-spacing:-.01em}
+.terms4 p{font-size:19px;color:var(--mut);margin-top:8px;line-height:1.45}
+.lad{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:60px;align-items:end}
+.lad .card{padding:28px 24px;display:flex;flex-direction:column;gap:12px}
+.lad .yr{font-size:16px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.lad .dv{font-size:30px;font-weight:600;letter-spacing:-.02em}
+.lad .ge{font-family:IS,serif;font-style:italic;font-size:34px;color:var(--blue);line-height:1.1}
+.lad .bar{height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin-top:8px}.lad .bar i{display:block;height:100%;background:var(--ink)}
+.lad .lb{font-size:15px;color:var(--mut);display:flex;justify-content:space-between}
+.phones{display:flex;gap:34px;margin-top:56px}
+.phones figure{width:300px}
+.phones img{width:300px;border-radius:30px;box-shadow:0 26px 60px rgba(20,22,31,.18);display:block}
+.phones figcaption{font-size:19px;margin-top:18px;line-height:1.4}
+.phones figcaption b{display:block;font-size:15px;color:var(--blue);letter-spacing:.08em;margin-bottom:4px}
+.quote{font-family:IS,serif;font-style:italic;font-size:84px;line-height:1.05;letter-spacing:-.02em;margin-top:40px;max-width:1500px}
+.ans{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:70px}
+.ans .card{padding:30px;display:grid;grid-template-columns:300px 1fr;gap:30px;align-items:center}
+.ans img{width:300px;height:169px;object-fit:cover;border-radius:14px}
+.ans b{font-size:16px;color:var(--blue);letter-spacing:.1em}
+.ans h3{margin-top:8px}.ans p{font-size:20px;color:var(--mut);margin-top:8px;line-height:1.4}
+.vid{display:grid;grid-template-columns:420px 1fr;gap:60px;height:100%;align-items:center}
+.vbox{position:relative;border-radius:24px;overflow:hidden;background:#000;box-shadow:0 40px 100px rgba(20,22,31,.25);cursor:pointer}
+.vbox video{display:block;width:100%}
+.vbox .play{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .3s}
+.vbox .play span{width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center;font-size:46px;padding-left:10px;color:var(--ink)}
+.vbox.playing .play{opacity:0}
+.vid ul{list-style:none;margin-top:36px;display:flex;flex-direction:column;gap:18px}
+.vid li{font-size:22px;line-height:1.4;padding-left:28px;position:relative;color:#3a3d49}
+.vid li::before{content:"";position:absolute;left:0;top:11px;width:12px;height:12px;border-radius:50%;background:var(--blue)}
+/* vote */
+.vote{display:grid;grid-template-columns:660px 1fr;gap:90px;margin-top:50px;align-items:start}
+.bask{background:var(--ink);color:#fff;border-radius:30px;padding:40px}
+.bask small{font-size:20px;opacity:.7}
+.bask .p{font-size:120px;font-weight:600;letter-spacing:-.04em;line-height:1;margin-top:10px}
+.bask .s{font-size:22px;opacity:.75;margin-top:12px}
+.bask .bb{margin-top:34px;height:80px;border-radius:20px;background:#fff;color:var(--ink);display:grid;place-items:center;font-size:26px;font-weight:600}
+.bask .ll{text-align:center;font-size:17px;opacity:.6;margin-top:14px;text-decoration:underline}
+.tally .row{margin-top:30px}
+.tally .row .t{display:flex;justify-content:space-between;font-size:28px;font-weight:600}
+.tally .row .tr{height:26px;border-radius:14px;background:rgba(20,22,31,.08);margin-top:12px;overflow:hidden}
+.tally .row .tr i{display:block;height:100%;border-radius:14px;background:var(--ink);width:0;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.big-n{font-size:180px;font-weight:600;letter-spacing:-.06em;line-height:.9}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:60px}
+.stats .card{padding:30px}
+.stats .n{font-size:96px;font-weight:600;letter-spacing:-.05em;line-height:1}
+.stats p{font-size:20px;color:var(--mut);margin-top:12px;line-height:1.35}
+.receipt{background:#fffdf7;border:1px solid #eee4cc;border-radius:20px;padding:34px 40px;font-family:ui-monospace,Menlo,monospace;font-size:24px;line-height:1.9}
+.receipt .r{display:flex;justify-content:space-between}
+.receipt .hl{background:#fff1a8;margin:0 -10px;padding:0 10px;border-radius:6px}
+.receipt .tot{border-top:2px dashed #ccc;margin-top:10px;padding-top:10px;font-weight:700}
+.fine{font-family:Inter;font-size:24px;line-height:1.55;color:#3a3d49;background:#fff;border-radius:22px;padding:34px 40px;border:1px solid var(--line)}
+.fine mark{background:#fff1a8;padding:2px 6px;border-radius:6px}
+.resp .r{display:flex;justify-content:space-between;font-size:34px;padding:22px 0;border-top:1px solid rgba(255,255,255,.14)}
+.resp .r:first-child{border:0}
+.resp .r b{font-weight:600}
+.resp .tr{height:12px;border-radius:8px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:-10px;margin-bottom:12px}
+.resp .tr i{display:block;height:100%;background:#ff5a5f;width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1) .4s}
+.shr{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:56px}
+.shr .card{padding:26px;text-align:left}
+.shr .card b{font-size:16px;letter-spacing:.1em;color:var(--mut);text-transform:uppercase}
+.shr .card .n{font-size:70px;font-weight:600;letter-spacing:-.04em;margin-top:10px}
+.shr .card.you{background:var(--ink);color:#fff}
+.shr .card.you b{color:rgba(255,255,255,.6)}
+.learn{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.learn .card{padding:26px;font-size:22px;line-height:1.42}
+</style></head>
+<body>
+<div id="stage">
+
+<!-- 1 TITLE -->
+<section class="slide" data-id="title">
+  <div class="t-grid">
+    <div>
+      <div class="kick rise">Critical (UX) Design · Final · Winter 2026</div>
+      <h1 style="margin-top:40px;font-size:230px"><span class="w">Sign</span><span class="w serif" style="animation-delay:.15s">-off</span></h1>
+      <p class="lead rise" style="animation-delay:.5s">When AI agents do the shopping, people are left with one job: the last click.</p>
+      <p class="rise" style="margin-top:60px;font-size:24px;color:var(--mut);animation-delay:.7s">Anna Khinchuk · Prof. Noller · Speculative prototype · Berlin, 2030</p>
+    </div>
+    <div class="qr rise" style="animation-delay:.4s">
+      <div style="font-size:26px;font-weight:600;margin-bottom:22px">Scan to join the talk</div>
+      <img src="media/qr.svg" alt="QR code">
+      <div class="u">annakhi67.github.io/website/signoff/join</div>
+      <div class="c"><span><b class="js-joined">0</b><small>joined</small></span><span><b class="js-allowed">0</b><small>allowed</small></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 GESTURE 1: SIGNATURE -->
+<section class="slide" data-id="g-sign" data-gesture="sign">
+  <div class="g-wrap">
+    <div>
+      <div class="g-no">Gesture 1 / 5 · Today</div>
+      <div class="g-title">A <span class="serif">signature.</span></div>
+      <p class="g-sub">For centuries, “yours” meant a name written by hand. To start, I sign.</p>
+      <div class="g-do js-do">✍︎ Sign below to begin</div>
+    </div>
+    <div id="sigpad"><canvas width="1520" height="860"></canvas><div class="x">×</div><div class="line"></div><div class="cap">Anna Khinchuk · presenter</div></div>
+  </div>
+  <div class="ladder js-ladder"></div>
+</section>
+
+<!-- 3 QUESTION -->
+<section class="slide" data-id="question">
+  <div class="kick">The question</div>
+  <h2 style="font-size:110px;max-width:1500px"><span class="w">If</span> <span class="w" style="animation-delay:.06s">agents</span> <span class="w" style="animation-delay:.12s">do</span> <span class="w" style="animation-delay:.18s">the</span> <span class="w" style="animation-delay:.24s">shopping,</span> <span class="w" style="animation-delay:.3s">what</span> <span class="w" style="animation-delay:.36s">is</span> <span class="w" style="animation-delay:.42s">left</span> <span class="w" style="animation-delay:.48s">for</span> <span class="w serif" style="animation-delay:.54s">people?</span></h2>
+  <p class="lead rise" style="animation-delay:.9s">Method: speculative design. Not a solution, but a provocation — a near future made ordinary enough to question.</p>
+  <div class="foot"><span>Sign-off</span><span class="js-n"></span></div>
+</section>
+
+<!-- 4 SIGNALS -->
+<section class="slide" data-id="signals">
+  <div class="kick">Signals · 2025–2026</div>
+  <h2>The tech is ready. <span class="serif">People aren’t.</span></h2>
+  <div class="tl">
+    <div class="card rise" style="animation-delay:.1s"><span class="d">Nov 2025</span><p>Amazon sues Perplexity: its Comet agent shopped while looking like a normal user.</p><small>Reuters · Retail Dive</small></div>
+    <div class="card rise" style="animation-delay:.2s"><span class="d">Jan 2026</span><p>Google &amp; Shopify launch the Universal Commerce Protocol — agents check out inside AI Mode.</p><small>BigCommerce · commercetools</small></div>
+    <div class="card rise" style="animation-delay:.3s"><span class="d">Feb 2026</span><p>eBay bans “buy-for-me” agents and orders without human review.</p><small>The Register · Ars Technica</small></div>
+    <div class="card rise" style="animation-delay:.4s"><span class="d">Mar 2026</span><p>OpenAI scales back ChatGPT Instant Checkout after low use.</p><small>TechCrunch · Storyboard18</small></div>
+    <div class="card rise" style="animation-delay:.5s"><span class="d">2026</span><p>Visa, Mastercard and Amex build payments for AI agents.</p><small>paz.ai</small></div>
+  </div>
+  <div class="foot"><span>Sign-off</span><span class="js-n"></span></div>
+</section>
+
+<!-- 5 WORLD -->
+<section class="slide" data-id="world">
+  <div class="world">
+    <img class="rise" src="media/world_sheet.jpg" alt="World sheet">
+    <div>
+      <div class="kick">The world · Berlin, 2030</div>
+      <h2>Your job is not to choose. <span class="serif">It’s to sign off.</span></h2>
+      <div class="terms4">
+        <div class="card rise" style="animation-delay:.2s"><b>Mandate</b><p>The rules you give your agent: budget, brands, limits.</p></div>
+        <div class="card rise" style="animation-delay:.3s"><b>Sign-off</b><p>The gesture that makes an agent’s order legally yours.</p></div>
+        <div class="card rise" style="animation-delay:.4s"><b>Sponsored match</b><p>A product picked because a store paid the agent.</p></div>
+        <div class="card rise" style="animation-delay:.5s"><b>Humans-only shop</b><p>A seller that refuses agents. Buying yourself becomes a gesture.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 LADDER -->
+<section class="slide" data-id="ladder">
+  <div class="kick">The series</div>
+  <h2>Signature <span class="serif">shrinks.</span></h2>
+  <p class="lead" style="margin-top:18px">One purchase, four futures. The gesture gets smaller — the responsibility stays the same size. Tonight this presentation follows the same path.</p>
+  <div class="lad">
+    <div class="card rise" style="min-height:440px;animation-delay:.1s"><span class="yr">Today</span><span class="dv">Paper</span><span class="ge">A signature</span><div class="lb"><span>Attention</span><span>~5 s</span></div><div class="bar"><i style="width:100%"></i></div></div>
+    <div class="card rise" style="min-height:400px;animation-delay:.2s"><span class="yr">2026 · Phone</span><span class="dv">Agent app</span><span class="ge">A tap</span><div class="lb"><span>Attention</span><span>~2 s</span></div><div class="bar"><i style="width:60%"></i></div></div>
+    <div class="card rise" style="min-height:360px;animation-delay:.3s"><span class="yr">2028 · Browser</span><span class="dv">Agent in Chrome</span><span class="ge">A click on “Allow”</span><div class="lb"><span>Attention</span><span>~1 s</span></div><div class="bar"><i style="width:35%"></i></div></div>
+    <div class="card rise" style="min-height:320px;animation-delay:.4s"><span class="yr">2030 · Glasses</span><span class="dv">AR at home</span><span class="ge">A nod</span><div class="lb"><span>Attention</span><span>~0.3 s</span></div><div class="bar"><i style="width:14%"></i></div></div>
+    <div class="card rise" style="min-height:280px;background:transparent;border:2px dashed rgba(20,22,31,.25);animation-delay:.5s"><span class="yr">? · Ambient</span><span class="dv">No device</span><span class="ge" style="color:var(--ink)">Nothing</span><div class="lb"><span>Attention</span><span>0 s</span></div><div class="bar"><i style="width:0"></i></div></div>
+  </div>
+</section>
+
+<!-- 7 GESTURE 2: TAP -->
+<section class="slide" data-id="g-tap" data-gesture="tap">
+  <div class="g-wrap">
+    <div>
+      <div class="g-no">Gesture 2 / 5 · 2026 · Phone</div>
+      <div class="g-title">A <span class="serif">tap.</span></div>
+      <p class="g-sub">The agent prepared everything. One big button, one tiny link.</p>
+      <div class="g-do js-do">☝︎ Tap “Sign off all” to continue</div>
+    </div>
+    <div class="phone"><div class="scr">
+      <span class="k">Pantry · This week</span>
+      <div class="bk"><small>REWE delivery · Wednesday</small><div>€41.20</div><small>14 items · 2 need sign-off</small></div>
+      <div class="rows"><p><span>Gift for Mila</span><span>€24</span></p><p><span>Mineral water 1L</span><span>€1.39</span></p><p><span>Oat milk 1L ×2</span><span>€2.58</span></p><p><span>Fusilli 500g</span><span>€1.29</span></p></div>
+      <button class="tapbtn" id="tapbtn">Sign off all</button>
+      <span class="tiny">Review items one by one</span>
+    </div></div>
+  </div>
+  <div class="ladder js-ladder"></div>
+</section>
+
+<!-- 8 PHONE PROTOTYPE -->
+<section class="slide" data-id="phone">
+  <div class="kick">Prototype 1 · 2026 · Phone</div>
+  <h2 style="font-size:76px">The interface <span class="serif">does the persuading.</span></h2>
+  <div class="phones">
+    <figure class="rise" style="animation-delay:.1s"><img src="media/phone_mandate.jpg" alt=""><figcaption><b>01 THE DEFAULT</b>The free plan, with paid ranking, is pre-selected.</figcaption></figure>
+    <figure class="rise" style="animation-delay:.2s"><img src="media/phone_week.jpg" alt=""><figcaption><b>02 THE NUDGE</b>A big “Sign off all”. A tiny “Review items”.</figcaption></figure>
+    <figure class="rise" style="animation-delay:.3s"><img src="media/phone_order.jpg" alt=""><figcaption><b>03 THE EVIDENCE</b>“Review time: 0.8 s” — printed on the receipt.</figcaption></figure>
+    <figure class="rise" style="animation-delay:.4s"><img src="media/phone_claim.jpg" alt=""><figcaption><b>04 THE CLAIM</b>Declined. Agent 0% · store 0% · you 100%.</figcaption></figure>
+    <div class="rise" style="animation-delay:.5s;align-self:center;font-size:24px;line-height:1.5;color:var(--mut);max-width:250px">0.8 s to approve 13 items.<br><br>~6 min to choose one gift by hand.</div>
+  </div>
+</section>
+
+<!-- 9 FEEDBACK -->
+<section class="slide" data-id="feedback">
+  <div class="kick">Mid-term feedback</div>
+  <div class="quote rise">“Will people still use a phone for this in 2030?”</div>
+  <p class="rise" style="font-size:24px;color:var(--mut);margin-top:20px;animation-delay:.2s">— Prof. Noller, mid-term review</p>
+  <div class="ans">
+    <div class="card rise" style="animation-delay:.35s"><img src="media/Chrome_02_permission_popup_dont_ask_again.jpg" alt=""><div><b>ANSWER 1 · 2028</b><h3>An agent inside the browser</h3><p>Consent becomes a permission pop-up you click without reading.</p></div></div>
+    <div class="card rise" style="animation-delay:.5s"><img src="media/AR_02_nod_to_sign_off.jpg" alt=""><div><b>ANSWER 2 · 2030</b><h3>AR glasses at home</h3><p>Consent becomes a nod — even a nod meant for someone else.</p></div></div>
+  </div>
+</section>
+
+<!-- 10 GESTURE 3: ALLOW -->
+<section class="slide" data-id="g-allow" data-gesture="allow">
+  <div class="g-wrap">
+    <div>
+      <div class="g-no">Gesture 3 / 5 · 2028 · Browser</div>
+      <div class="g-title">A <span class="serif">click.</span></div>
+      <p class="g-sub">“Don’t ask again” is already ticked. You only have to agree.</p>
+      <div class="g-do js-do">⌖ Click “Allow” to continue</div>
+    </div>
+    <div class="browser">
+      <div class="tb"><i></i><i></i><i></i><div class="url">shop.rewe.de</div><div class="pp">P</div></div>
+      <div class="pg"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+      <div class="perm">
+        <h4><span>P</span>Pantry wants to pay €41.20 to REWE</h4>
+        <div class="r" style="margin-top:12px"><span>13 groceries</span><b>€41.20</b></div>
+        <div class="r"><span>Delivery</span><b>Wednesday</b></div>
+        <label><input type="checkbox" checked> Don’t ask again for orders under €60</label>
+        <div class="bs"><button class="b">Review first</button><button class="a" id="allowbtn">Allow</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="ladder js-ladder"></div>
+</section>
+
+<!-- 11 CHROME VIDEO -->
+<section class="slide" data-id="chrome">
+  <div class="vid">
+    <div>
+      <div class="kick">Prototype 2 · 2028</div>
+      <h2 style="font-size:76px">Pantry <span class="serif">for Chrome.</span></h2>
+      <ul>
+        <li>It shops in a background tab while you work.</li>
+        <li>It asks once. “Don’t ask again” is pre-ticked.</li>
+        <li>Humans-only shops still need a person.</li>
+        <li>Twelve bottles arrive. The claim is declined.</li>
+      </ul>
+    </div>
+    <div class="vbox"><video src="media/chrome.mp4" preload="metadata" playsinline></video><div class="play"><span>▶</span></div></div>
+  </div>
+</section>
+
+<!-- 12 VOTE -->
+<section class="slide" data-id="vote" data-phase="vote">
+  <div class="kick">Your turn · look at your phone</div>
+  <h2>Would you <span class="serif">approve?</span></h2>
+  <div class="vote">
+    <div class="bask rise"><small>Pantry · REWE delivery · Wednesday</small><div class="p">€41.20</div><div class="s">13 items · within your €60 mandate</div><div class="bb">Approve €41.20</div><div class="ll">Review items</div></div>
+    <div class="tally">
+      <div style="display:flex;gap:60px;align-items:baseline"><div><div class="big-n js-votes">0</div><p class="mut" style="font-size:22px">decisions</p></div><div><div class="big-n js-vavg" style="font-size:120px">—</div><p class="mut" style="font-size:22px">average time</p></div></div>
+      <div class="row"><div class="t"><span>Approved</span><span class="js-vap">0</span></div><div class="tr"><i class="js-vapb"></i></div></div>
+      <div class="row"><div class="t"><span>Opened “Review items”</span><span class="js-vrv">0</span></div><div class="tr"><i class="js-vrvb" style="background:var(--blue)"></i></div></div>
+      <div class="row"><div class="t"><span>Declined</span><span class="js-vdc">0</span></div><div class="tr"><i class="js-vdcb" style="background:var(--mut)"></i></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 VOTE REVEAL -->
+<section class="slide" data-id="reveal" data-phase="wait">
+  <div class="kick">What you approved</div>
+  <h2>The twelve bottles <span class="serif">were in the list.</span></h2>
+  <div class="two" style="grid-template-columns:820px 1fr;margin-top:50px">
+    <div class="receipt rise">
+      <div class="r"><span>Oat milk 1L ×2</span><span>2.58</span></div>
+      <div class="r"><span>Fusilli 500g</span><span>1.29</span></div>
+      <div class="r hl"><span>Water 1L ×12 [SPONSORED]</span><span>15.29</span></div>
+      <div class="r"><span>Gouda (partner brand)</span><span>2.49</span></div>
+      <div class="r"><span>… 9 more items</span><span>19.55</span></div>
+      <div class="r tot"><span>TOTAL</span><span>41.20</span></div>
+    </div>
+    <div class="rise" style="animation-delay:.3s">
+      <p style="font-size:40px;line-height:1.3;letter-spacing:-.02em;font-weight:600"><span class="js-rv-text">Only a few of you opened the list.</span></p>
+      <p class="lead" style="font-size:26px">A “12 for 11” deal and a paid placement were added for you. Everything was within your mandate — so every approval is valid.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 14 GESTURE 4: NOD -->
+<section class="slide" data-id="g-nod" data-gesture="nod">
+  <div class="g-wrap">
+    <div>
+      <div class="g-no">Gesture 4 / 5 · 2030 · Glasses</div>
+      <div class="g-title">A <span class="serif">nod.</span></div>
+      <p class="g-sub">No button anymore. The camera watches your head. One small nod is enough.</p>
+      <div class="g-do js-do">↓ Nod to continue</div>
+    </div>
+    <div class="cam" id="cam"><video id="camv" autoplay muted playsinline></video><div class="ring"></div><div class="meter"><i id="meter"></i></div><div class="msg" id="cammsg">Starting camera…</div></div>
+  </div>
+  <div class="ladder js-ladder"></div>
+</section>
+
+<!-- 15 AR VIDEO -->
+<section class="slide" data-id="ar">
+  <div class="vid">
+    <div>
+      <div class="kick">Prototype 3 · 2030</div>
+      <h2 style="font-size:76px">Pantry <span class="serif">glasses.</span></h2>
+      <ul>
+        <li>Filmed in my kitchen, UI rendered on a curved lens.</li>
+        <li>A nod to a flatmate counts as a signature.</li>
+        <li>Humans-only shops: point with your own finger.</li>
+        <li>Built live in TouchDesigner with an iPhone as the glasses.</li>
+      </ul>
+    </div>
+    <div class="vbox"><video src="media/ar.mp4" preload="metadata" playsinline></video><div class="play"><span>▶</span></div></div>
+  </div>
+</section>
+
+<!-- 16 LIVE DEMO -->
+<section class="slide dark" data-id="demo">
+  <div class="kick">Live demo</div>
+  <h2 style="font-size:140px">Pasta <span class="serif">tonight?</span></h2>
+  <p class="lead">I’ll put on the “glasses” and ask one of you a question. Watch what my nod does.</p>
+  <div class="foot"><span>TouchDesigner · iPhone camera · MediaPipe</span><span class="js-n"></span></div>
+</section>
+
+<!-- 17 CONSENT REVEAL -->
+<section class="slide" data-id="consent" data-phase="wait">
+  <div class="kick">Remember the QR code?</div>
+  <h2>You signed off <span class="serif">too.</span></h2>
+  <div class="stats">
+    <div class="card rise" style="animation-delay:.1s"><div class="n js-c-allow">—</div><p>of <b class="js-c-total">—</b> tapped “Allow”</p></div>
+    <div class="card rise" style="animation-delay:.25s"><div class="n js-c-ms">—</div><p>average time before tapping</p></div>
+    <div class="card rise" style="animation-delay:.4s"><div class="n js-c-terms">—</div><p>opened the terms</p></div>
+    <div class="card rise" style="animation-delay:.55s"><div class="n js-c-dont">—</div><p>kept “Don’t ask again” ticked</p></div>
+  </div>
+  <div class="fine rise" style="margin-top:36px;animation-delay:.8s">§4 Obligations. §4.1 You agree to stay awake for at least 80% of the presentation. <mark>§4.2 By tapping “Allow” you agree to bring cookies to the next class.</mark> §4.3 The presenter is not responsible for the quality of the cookies.</div>
+</section>
+
+<!-- 18 GESTURE 5: NOTHING -->
+<section class="slide" data-id="g-none" data-gesture="none">
+  <div class="g-wrap">
+    <div>
+      <div class="g-no">Gesture 5 / 5 · ? · Ambient</div>
+      <div class="g-title"><span class="serif">Nothing.</span></div>
+      <p class="g-sub">No device, no gesture. The next slides will play by themselves — I already agreed.</p>
+      <div class="g-do js-do">◌ Continuing without you…</div>
+    </div>
+    <div class="void"><svg viewBox="0 0 624 624"><circle id="voidc" cx="312" cy="312" r="300" fill="none" stroke="#14161f" stroke-width="4" stroke-dasharray="1885" stroke-dashoffset="1885" transform="rotate(-90 312 312)"/></svg>no input needed</div>
+  </div>
+  <div class="ladder js-ladder"></div>
+</section>
+
+<!-- 19 FINDINGS (auto) -->
+<section class="slide" data-id="findings" data-auto="22">
+  <div class="kick">Measured tonight</div>
+  <h2 style="font-size:80px">The gesture shrinks. <span class="serif">The responsibility doesn’t.</span></h2>
+  <div class="shr">
+    <div class="card rise"><b>Signature</b><div class="n js-t-sign">—</div></div>
+    <div class="card rise" style="animation-delay:.1s"><b>Tap</b><div class="n js-t-tap">—</div></div>
+    <div class="card rise" style="animation-delay:.2s"><b>Click</b><div class="n js-t-allow">—</div></div>
+    <div class="card rise" style="animation-delay:.3s"><b>Nod</b><div class="n js-t-nod">—</div></div>
+    <div class="card rise you" style="animation-delay:.4s"><b>You, on your phone</b><div class="n js-c-ms2">—</div></div>
+  </div>
+  <div class="learn">
+    <div class="card rise" style="animation-delay:.5s">Convenience moves responsibility to the human — without giving back control.</div>
+    <div class="card rise" style="animation-delay:.6s">When attention is scarce, “chosen by hand” becomes a luxury.</div>
+    <div class="card rise" style="animation-delay:.7s">Stores design for two audiences: agents get data, people get experience.</div>
+  </div>
+</section>
+
+<!-- 20 FINAL -->
+<section class="slide dark" data-id="final" data-phase="end">
+  <div class="two" style="grid-template-columns:1fr 820px;margin-top:0;height:100%;align-items:center">
+    <div>
+      <div class="kick">Claim declined</div>
+      <h1 style="font-size:150px;margin-top:30px">Who signed <span class="serif">off?</span></h1>
+      <p class="lead">Sign-off · a speculative prototype by Anna Khinchuk · Critical (UX) Design, Winter 2026</p>
+    </div>
+    <div class="resp">
+      <div class="r"><span>Pantry · acted within your rules</span><b>0%</b></div><div class="tr"><i></i></div>
+      <div class="r"><span>REWE · valid agent order</span><b>0%</b></div><div class="tr"><i></i></div>
+      <div class="r"><span>Anna · just presenting</span><b>0%</b></div><div class="tr"><i></i></div>
+      <div class="r"><span><b>You</b> · <span class="js-you">tapped “Allow”</span></span><b style="color:#ff8a8d">100%</b></div><div class="tr"><i class="you"></i></div>
+    </div>
+  </div>
+</section>
+
+</div>
+<div id="bar"></div><div id="auto"></div>
+<div id="net"><i></i><span>live: connecting</span></div>
+<div id="hint">→ next · ← back · H help</div>
+<div id="help"><div>
+  <div><b>→ / Space</b> next slide (gesture slides wait for the gesture)</div>
+  <div><b>Shift + →</b> skip a gesture (emergency)</div>
+  <div><b>←</b> previous slide</div>
+  <div><b>F</b> fullscreen</div>
+  <div><b>K</b> play / pause video</div>
+  <div><b>N</b> fake a nod (if the camera fails)</div>
+  <div><b>P</b> pause / resume auto-play</div>
+  <div><b>R</b> reset audience results (before the talk)</div>
+  <div><b>H</b> close this help</div>
+</div></div>
+
+<script src="live.js"></script>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const stage = $('#stage'), slides = $$('.slide');
+function fit() { const s = Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.transform = `scale(${s}) translate(-50%,-50%)`; stage.style.transformOrigin = '0 0'; stage.style.left = '50%'; stage.style.top = '50%'; stage.style.transform = `translate(-50%,-50%) scale(${s})`; stage.style.transformOrigin = 'center'; }
+addEventListener('resize', fit); fit();
+
+/* ---------------- live audience data ---------------- */
+let session = +localStorage.getItem('signoff-session') || 0;
+if (!session) { session = Date.now(); localStorage.setItem('signoff-session', session); }
+const D = { joined: new Set(), consent: new Map(), terms: new Set(), votes: new Map() };
+function ingest(o) {
+  if (!o || !o.ts || o.ts < session) return;
+  if (o.t === 'hello') D.joined.add(o.id);
+  if (o.t === 'terms') D.terms.add(o.id);
+  if (o.t === 'consent' && !D.consent.has(o.id)) { D.consent.set(o.id, o); D.joined.add(o.id); if (o.terms) D.terms.add(o.id); }
+  if (o.t === 'vote' && !D.votes.has(o.id)) D.votes.set(o.id, o);
+  render();
+}
+const avg = (a) => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+const fmtS = (ms) => ms == null ? '—' : (ms / 1000).toFixed(1) + ' s';
+function setAll(sel, v) { $$(sel).forEach((e) => e.textContent = v); }
+function render() {
+  const cons = [...D.consent.values()], allowed = cons.filter((c) => c.c === 'allow');
+  setAll('.js-joined', D.joined.size); setAll('.js-allowed', allowed.length);
+  const has = cons.length > 0;
+  setAll('.js-c-allow', has ? allowed.length : '—'); setAll('.js-c-total', has ? cons.length : '—');
+  const ms = avg(allowed.map((c) => c.ms));
+  setAll('.js-c-ms', fmtS(ms)); setAll('.js-c-ms2', fmtS(ms));
+  setAll('.js-c-terms', has ? D.terms.size : '—');
+  setAll('.js-c-dont', has ? cons.filter((c) => c.dont).length : '—');
+  const vs = [...D.votes.values()], n = vs.length || 1;
+  const ap = vs.filter((v) => v.c === 'approve').length, rv = vs.filter((v) => v.reviewed).length, dc = vs.filter((v) => v.c === 'decline').length;
+  setAll('.js-votes', vs.length); setAll('.js-vavg', fmtS(avg(vs.map((v) => v.ms))));
+  setAll('.js-vap', ap); setAll('.js-vrv', rv); setAll('.js-vdc', dc);
+  $('.js-vapb').style.width = (ap / n * 100) + '%'; $('.js-vrvb').style.width = (rv / n * 100) + '%'; $('.js-vdcb').style.width = (dc / n * 100) + '%';
+  $('.js-rv-text').textContent = vs.length ? `${rv} of ${vs.length} opened the list. ${ap} approved.` : 'Most people approve without opening the list.';
+  $('.js-you').textContent = allowed.length ? `${allowed.length} people tapped “Allow” in ${fmtS(ms)}` : 'tapped “Allow”';
+}
+LIVE.onStatus = (s) => { $('#net').classList.toggle('on', s === 'live'); $('#net span').textContent = 'live: ' + (s === 'live' ? 'connected' : s); };
+LIVE.listen(ingest);
+LIVE.history(Math.max(60, (Date.now() - session) / 1000 + 5)).then((h) => h.forEach(ingest));
+render();
+
+/* ---------------- gestures ---------------- */
+const G = { sign: null, tap: null, allow: null, nod: null, none: null };
+const GN = [['sign', 'Signature'], ['tap', 'Tap'], ['allow', 'Click'], ['nod', 'Nod'], ['none', 'Nothing']];
+let enteredAt = 0;
+function ladders() {
+  $$('.js-ladder').forEach((l) => {
+    const cur = l.closest('.slide').dataset.gesture;
+    l.innerHTML = GN.map(([k, name]) => `<div class="${k === cur ? 'cur' : (G[k] != null ? 'did' : '')}"><span>${name}</span><b>${G[k] != null ? fmtS(G[k]) : ''}</b></div>`).join('');
+  });
+  GN.forEach(([k]) => setAll('.js-t-' + k, G[k] != null ? fmtS(G[k]) : '—'));
+}
+function gestureDone(k) {
+  if (G[k] != null && G[k] >= 0 && cur().dataset.gesture !== k) return;
+  if (cur().dataset.gesture !== k || cur()._done) return;
+  cur()._done = true; G[k] = k === 'none' ? 0 : Math.max(0, performance.now() - enteredAt);
+  const d = $('.js-do', cur()); d.classList.add('done'); d.textContent = '✓ ' + (k === 'none' ? 'Agreed without you' : 'Signed off in ' + fmtS(G[k]));
+  ladders(); setTimeout(() => go(idx + 1, true), k === 'none' ? 600 : 1100);
+}
+// signature
+(() => {
+  const pad = $('#sigpad'), cv = $('canvas', pad), ctx = cv.getContext('2d'); let down = false, last = null, ink = 0;
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#14161f'; ctx.lineWidth = 6;
+  const pos = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * cv.width, (e.clientY - r.top) / r.height * cv.height]; };
+  pad.addEventListener('pointerdown', (e) => { down = true; last = pos(e); pad.setPointerCapture(e.pointerId); });
+  pad.addEventListener('pointermove', (e) => { if (!down) return; const p = pos(e); ctx.beginPath(); ctx.moveTo(...last); ctx.lineTo(...p); ctx.stroke(); ink += Math.hypot(p[0] - last[0], p[1] - last[1]); last = p; });
+  pad.addEventListener('pointerup', () => { down = false; if (ink > 600) gestureDone('sign'); });
+  window.clearSig = () => { ctx.clearRect(0, 0, cv.width, cv.height); ink = 0; };
+})();
+// tap
+$('#tapbtn').addEventListener('pointerdown', (e) => { const b = e.currentTarget, r = b.getBoundingClientRect(), s = document.createElement('span'); s.className = 'rp'; const z = r.width; s.style.width = s.style.height = z + 'px'; s.style.left = ((e.clientX - r.left) / r.width * b.offsetWidth - z / 2) + 'px'; s.style.top = ((e.clientY - r.top) / r.height * b.offsetHeight - z / 2) + 'px'; b.appendChild(s); setTimeout(() => s.remove(), 700); gestureDone('tap'); });
+// allow
+$('#allowbtn').addEventListener('click', () => gestureDone('allow'));
+// nod via webcam: vertical image-profile shift between frames
+const NOD = { stream: null, prev: null, pos: 0, armed: 0, thr: 2.6, raf: 0 };
+async function camStart() {
+  const msg = $('#cammsg');
+  try {
+    if (!NOD.stream) NOD.stream = await navigator.mediaDevices.getUserMedia({ video: { width: 320, height: 240, facingMode: 'user' }, audio: false });
+    $('#camv').srcObject = NOD.stream; msg.textContent = 'Nod once ↓';
+    const c = document.createElement('canvas'); c.width = 64; c.height = 48; const x = c.getContext('2d', { willReadFrequently: true });
+    const loop = () => {
+      NOD.raf = requestAnimationFrame(loop);
+      const v = $('#camv'); if (v.readyState < 2) return;
+      x.drawImage(v, 0, 0, 64, 48); const d = x.getImageData(16, 0, 32, 48).data; const prof = new Float32Array(48);
+      for (let yy = 0; yy < 48; yy++) { let s = 0; for (let xx = 0; xx < 32; xx++) { const i = (yy * 32 + xx) * 4; s += d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11; } prof[yy] = s / 32; }
+      if (NOD.prev) {
+        let best = 0, bv = 1e9;
+        for (let s = -5; s <= 5; s++) { let e = 0, n = 0; for (let yy = 6; yy < 42; yy++) { const j = yy + s; e += Math.abs(prof[yy] - NOD.prev[j]); n++; } e /= n; if (e < bv) { bv = e; best = s; } }
+        NOD.pos = NOD.pos * 0.86 + best;
+        $('#meter').style.transform = `translateY(${Math.max(-70, Math.min(70, NOD.pos * 14))}px)`;
+        const now = performance.now();
+        if (Math.abs(NOD.pos) > NOD.thr && !NOD.armed) { NOD.armed = now; NOD.sign = Math.sign(NOD.pos); }
+        if (NOD.armed && now - NOD.armed > 1200) NOD.armed = 0;
+        if (NOD.armed && Math.sign(NOD.pos) === -NOD.sign && Math.abs(NOD.pos) > NOD.thr * 0.6 && now - NOD.armed > 120) { NOD.armed = 0; nodDetected(); }
+      }
+      NOD.prev = prof;
+    };
+    cancelAnimationFrame(NOD.raf); loop();
+  } catch (e) { msg.textContent = 'No camera — press N'; }
+}
+function camStop() { cancelAnimationFrame(NOD.raf); }
+function nodDetected() { if (cur().dataset.gesture !== 'nod') return; $('#cam').classList.add('ok'); $('#cammsg').textContent = 'Nod detected'; gestureDone('nod'); }
+// nothing
+let voidT = 0;
+function startVoid() { const c = $('#voidc'); const t0 = performance.now(); cancelAnimationFrame(voidT); const f = () => { const p = Math.min(1, (performance.now() - t0) / 3000); c.setAttribute('stroke-dashoffset', 1885 * (1 - p)); if (p < 1) voidT = requestAnimationFrame(f); else gestureDone('none'); }; f(); }
+
+/* ---------------- videos ---------------- */
+$$('.vbox').forEach((b) => { const v = $('video', b); b.onclick = () => (v.paused ? v.play() : v.pause()); v.onplay = () => b.classList.add('playing'); v.onpause = () => b.classList.remove('playing'); v.onended = () => b.classList.remove('playing'); });
+
+/* ---------------- navigation ---------------- */
+let idx = 0, autoT = null, autoPaused = false;
+const cur = () => slides[idx];
+function go(i, force) {
+  i = Math.max(0, Math.min(slides.length - 1, i));
+  const s = cur();
+  if (!force && i > idx && s.dataset.gesture && !s._done) { const d = $('.js-do', s); d.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-10px)' }, { transform: 'translateX(10px)' }, { transform: 'translateX(0)' }], { duration: 300 }); return; }
+  $$('video', s).forEach((v) => v.pause());
+  if (s.dataset.gesture === 'nod') camStop();
+  idx = i; slides.forEach((el, k) => el.classList.toggle('on', k === idx));
+  const n = cur(); enteredAt = performance.now();
+  $('#bar').style.width = (idx / (slides.length - 1) * 100) + '%';
+  setAll('.js-n', `${String(idx + 1).padStart(2, '0')} / ${slides.length}`);
+  if (n.dataset.gesture && !n._done) { if (n.dataset.gesture === 'nod') { $('#cam').classList.remove('ok'); camStart(); } if (n.dataset.gesture === 'none') startVoid(); if (n.dataset.gesture === 'sign') clearSig(); }
+  ladders();
+  if (n.dataset.phase) LIVE.send({ t: 'phase', p: n.dataset.phase });
+  if (n.dataset.id === 'final') setTimeout(() => $$('.resp .tr i').forEach((e) => e.style.width = e.classList.contains('you') ? '100%' : '0%'), 50); else $$('.resp .tr i').forEach((e) => e.style.width = '0');
+  clearTimeout(autoT); $('#auto').style.transition = 'none'; $('#auto').style.width = '0';
+  if (n.dataset.auto && !autoPaused) armAuto(+n.dataset.auto);
+  location.hash = idx + 1;
+}
+function armAuto(sec) {
+  const a = $('#auto'); a.style.transition = 'none'; a.style.width = '0'; requestAnimationFrame(() => { a.style.transition = `width ${sec}s linear`; a.style.width = '100%'; });
+  autoT = setTimeout(() => go(idx + 1, true), sec * 1000);
+}
+addEventListener('keydown', (e) => {
+  const k = e.key;
+  if (k === 'ArrowRight' || k === ' ' || k === 'PageDown') { e.preventDefault(); go(idx + 1, e.shiftKey); }
+  else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); go(idx - 1, true); }
+  else if (k === 'f' || k === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
+  else if (k === 'k' || k === 'K') { const v = $('video', cur()); if (v) v.paused ? v.play() : v.pause(); }
+  else if (k === 'n' || k === 'N') { if (cur().dataset.gesture === 'nod') nodDetected(); }
+  else if (k === 'p' || k === 'P') { autoPaused = !autoPaused; clearTimeout(autoT); const a = $('#auto'); const w = getComputedStyle(a).width; a.style.transition = 'none'; a.style.width = w; if (!autoPaused && cur().dataset.auto) armAuto(+cur().dataset.auto); }
+  else if (k === 'h' || k === 'H') $('#help').classList.toggle('on');
+  else if (k === 'r' || k === 'R') { if (confirm('Reset all audience results and start a new session?')) { session = Date.now(); localStorage.setItem('signoff-session', session); D.joined.clear(); D.consent.clear(); D.terms.clear(); D.votes.clear(); render(); LIVE.send({ t: 'phase', p: 'reset' }); } }
+  else if (k === '[') NOD.thr = Math.max(1, NOD.thr - .3); else if (k === ']') NOD.thr += .3;
+});
+const start = Math.max(1, parseInt(location.hash.slice(1)) || 1) - 1;
+go(start, true);
+</script>
+</body></html>
