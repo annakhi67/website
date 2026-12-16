@@ -3,12 +3,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SIGN-OFF · Anna Khinchuk</title>
+<link rel="preconnect" href="https://images.unsplash.com">
 <style>
 @font-face{font-family:IT;src:url(fonts/inter-tight-latin-500-normal.woff2);font-weight:500}
 @font-face{font-family:IT;src:url(fonts/inter-tight-latin-700-normal.woff2);font-weight:700}
 @font-face{font-family:IT;src:url(fonts/inter-tight-latin-800-normal.woff2);font-weight:800}
 @font-face{font-family:IT;src:url(fonts/inter-tight-latin-900-normal.woff2);font-weight:900}
-:root{--red:#EC1C24;--pink:#FFC3E2;--ink:#2a0608;--ease:cubic-bezier(.77,0,.18,1);--out:cubic-bezier(.16,1,.3,1)}
+:root{--red:#2F5BFF;--pink:#F4F5FA;--ink:#0E1330;--navy:#0E1330;--blue:#2F5BFF;--light:#F4F5FA;--ease:cubic-bezier(.77,0,.18,1);--out:cubic-bezier(.16,1,.3,1)}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:IT,Inter,sans-serif;-webkit-font-smoothing:antialiased}
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;overflow:hidden}
@@ -16,8 +17,15 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:IT,
 .slide{position:absolute;inset:0;overflow:hidden;visibility:hidden;clip-path:circle(0% at var(--ox,85%) var(--oy,15%));z-index:1}
 .slide.on{visibility:visible;clip-path:circle(160% at var(--ox,85%) var(--oy,15%));transition:clip-path 1.05s var(--ease);z-index:3}
 .slide.prev{visibility:visible;clip-path:none;z-index:2}
-.red{background:var(--red);color:var(--pink)}
-.pink{background:var(--pink);color:var(--red)}
+.red{background:var(--navy);color:var(--light)}
+.pink{background:var(--light);color:var(--navy)}
+.slide.blue{background:var(--blue);color:#fff}
+.dt{color:var(--blue)}.blue .dt{color:#fff}
+.acc{color:var(--blue)}.blue .acc{color:var(--navy)}
+.ph{position:absolute;overflow:hidden;border-radius:34px;background:#ccd}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph.round{border-radius:50%}
+.credit{position:absolute;font:700 12px IT;text-transform:uppercase;letter-spacing:.06em;opacity:.55}
 .slide.on .inner{animation:settle 1.4s var(--out) both}
 @keyframes settle{from{transform:scale(1.06)}to{transform:none}}
 .inner{position:absolute;inset:0}
@@ -72,85 +80,85 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:IT,
 #bar{position:fixed;left:0;bottom:0;height:5px;background:#fff;mix-blend-mode:difference;transition:width .8s var(--out);z-index:20}
 #auto{position:fixed;left:0;top:0;height:5px;background:#fff;mix-blend-mode:difference;width:0;z-index:20}
 #net{position:fixed;right:16px;bottom:14px;font:800 12px IT;color:#fff;mix-blend-mode:difference;z-index:20;text-transform:uppercase;letter-spacing:.05em;opacity:.6}
-#help{position:fixed;inset:0;background:rgba(42,6,8,.92);color:var(--pink);z-index:50;display:none;place-items:center;font:700 20px/2 IT}
+#help{position:fixed;inset:0;background:rgba(14,19,48,.94);color:var(--light);z-index:50;display:none;place-items:center;font:700 20px/2 IT}
 #help.on{display:grid}#help b{display:inline-block;min-width:120px;color:#fff}
 /* ---------- components ---------- */
-.qr{background:#fff;border-radius:40px;padding:34px 34px 28px;color:var(--red);width:440px}
+.qr{background:#fff;border-radius:40px;padding:34px 34px 28px;color:var(--navy);width:440px}
 .qr img{width:372px;height:372px;display:block}
 .cnt{display:flex;gap:30px;margin-top:18px}
 .cnt b{display:block;font:900 64px/1 IT;letter-spacing:-.04em}
 .gdo{display:inline-flex;align-items:center;gap:16px;padding:18px 30px;border-radius:60px;border:3px solid currentColor}
 .gdo.done{background:currentColor}.gdo.done span{color:var(--pinkx,#fff);mix-blend-mode:normal}
-.red .gdo.done span{color:var(--red)}.pink .gdo.done span{color:var(--pink)}
+.red .gdo.done span{color:var(--navy)}.pink .gdo.done span{color:var(--light)}.gdo{border-color:var(--blue)}.gdo.done{background:var(--blue)!important}.gdo.done span{color:#fff!important}
 .ladder{position:absolute;left:70px;right:70px;bottom:46px;display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
 .ladder div{border-top:4px solid currentColor;opacity:.35;padding-top:12px;display:flex;justify-content:space-between}
 .ladder div.cur,.ladder div.did{opacity:1}
 .ladder div.cur{border-top-width:10px}
-#sigpad{position:absolute;right:70px;top:250px;width:900px;height:520px;border-radius:40px;background:#fff;cursor:crosshair;touch-action:none;color:var(--red)}
+#sigpad{position:absolute;right:70px;top:250px;width:900px;height:520px;border-radius:40px;background:#fff;cursor:crosshair;touch-action:none;color:var(--navy);box-shadow:0 40px 90px rgba(14,19,48,.12)}
 #sigpad canvas{position:absolute;inset:0;width:100%;height:100%}
-#sigpad .line{position:absolute;left:70px;right:70px;bottom:130px;border-bottom:4px solid var(--red)}
+#sigpad .line{position:absolute;left:70px;right:70px;bottom:130px;border-bottom:4px solid var(--navy)}
 #sigpad .x{position:absolute;left:58px;bottom:140px;font:900 60px IT}
 #sigpad .cap{position:absolute;left:70px;bottom:70px}
 .phone{width:420px;height:850px;border-radius:70px;background:var(--ink);padding:16px;box-shadow:0 50px 100px rgba(42,6,8,.35)}
 .phone .scr{width:100%;height:100%;border-radius:56px;background:#fff;display:flex;flex-direction:column;padding:76px 28px 34px;color:var(--ink);font-family:IT}
 .phone .k{font:800 16px IT;text-transform:uppercase;color:#888}
-.phone .bk{margin-top:14px;border-radius:24px;background:var(--red);color:var(--pink);padding:24px}
+.phone .bk{margin-top:14px;border-radius:24px;background:var(--blue);color:#fff;padding:24px}
 .phone .bk small{font:800 14px IT;text-transform:uppercase}
 .phone .bk div{font:900 60px/1 IT;letter-spacing:-.04em;margin-top:8px}
-.phone .rows p{display:flex;justify-content:space-between;padding:14px 0;border-bottom:2px solid #f1e6ea;font:700 19px IT}
+.phone .rows p{display:flex;justify-content:space-between;padding:14px 0;border-bottom:2px solid #eceef6;font:700 19px IT}
 .tapbtn{margin-top:auto;height:80px;border-radius:24px;background:var(--ink);color:#fff;font:900 26px IT;text-transform:uppercase;border:0;cursor:pointer;position:relative;overflow:hidden}
-.tapbtn .rp{position:absolute;border-radius:50%;background:var(--red);transform:scale(0);animation:rp .7s ease-out forwards;pointer-events:none}
+.tapbtn .rp{position:absolute;border-radius:50%;background:var(--blue);transform:scale(0);animation:rp .7s ease-out forwards;pointer-events:none}
 @keyframes rp{to{transform:scale(6);opacity:0}}
 .phone .tiny{font:600 13px IT;color:#999;text-align:center;margin-top:10px;text-decoration:underline}
 .browser{width:960px;height:600px;border-radius:30px;background:#fff;overflow:hidden;position:relative;box-shadow:0 50px 100px rgba(42,6,8,.3)}
-.browser .tb{height:64px;background:#f6eef2;display:flex;align-items:center;gap:12px;padding:0 22px}
+.browser .tb{height:64px;background:#eef0f7;display:flex;align-items:center;gap:12px;padding:0 22px}
 .browser .tb i{width:15px;height:15px;border-radius:50%;background:#e2d3da}
 .browser .tb .url{margin-left:20px;flex:1;height:38px;border-radius:20px;background:#fff;font:600 17px IT;color:#999;display:flex;align-items:center;padding:0 18px}
-.browser .tb .pp{width:38px;height:38px;border-radius:50%;background:var(--red)}
+.browser .tb .pp{width:38px;height:38px;border-radius:50%;background:var(--blue)}
 .browser .grid{padding:44px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.browser .grid div{height:150px;border-radius:18px;background:#f6eef2}
+.browser .grid div{height:150px;border-radius:18px;background:#eef0f7}
 .perm{position:absolute;right:26px;top:80px;width:480px;background:#fff;border-radius:26px;box-shadow:0 30px 80px rgba(42,6,8,.3);padding:28px;color:var(--ink)}
 .perm h4{font:900 30px/1 IT;text-transform:uppercase;letter-spacing:-.02em}
-.perm .r{display:flex;justify-content:space-between;font:700 19px IT;padding:12px 0;border-bottom:2px solid #f3eaee}
+.perm .r{display:flex;justify-content:space-between;font:700 19px IT;padding:12px 0;border-bottom:2px solid #eceef6}
 .perm label{display:flex;gap:12px;align-items:center;font:700 18px IT;margin-top:16px}
-.perm label input{width:22px;height:22px;accent-color:var(--red)}
+.perm label input{width:22px;height:22px;accent-color:var(--blue)}
 .perm .bs{display:flex;gap:12px;margin-top:22px}
 .perm button{flex:1;height:60px;border-radius:30px;border:0;font:900 20px IT;text-transform:uppercase;cursor:pointer}
-.perm .a{background:var(--red);color:#fff}.perm .b{background:#f3eaee;color:var(--ink)}
+.perm .a{background:var(--blue);color:#fff}.perm .b{background:#eceef6;color:var(--ink)}
 .cam{position:absolute;right:120px;top:170px;width:700px;height:700px;border-radius:50%;overflow:hidden;background:var(--ink)}
 .cam video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);filter:grayscale(1) contrast(1.2)}
-.cam::after{content:"";position:absolute;inset:0;background:var(--red);mix-blend-mode:multiply}
-.cam .meter{position:absolute;left:50%;top:50%;width:22px;height:200px;margin:-100px 0 0 -11px;border-radius:12px;background:rgba(255,195,226,.3);z-index:2}
-.cam .meter i{position:absolute;left:0;right:0;top:50%;height:22px;margin-top:-11px;border-radius:12px;background:var(--pink)}
-.cam .msg{position:absolute;left:0;right:0;bottom:90px;text-align:center;z-index:2;color:var(--pink)}
-.cam.ok{box-shadow:0 0 0 22px var(--pink)}
+.cam::after{content:"";position:absolute;inset:0;background:var(--blue);mix-blend-mode:multiply}
+.cam .meter{position:absolute;left:50%;top:50%;width:22px;height:200px;margin:-100px 0 0 -11px;border-radius:12px;background:rgba(255,255,255,.3);z-index:2}
+.cam .meter i{position:absolute;left:0;right:0;top:50%;height:22px;margin-top:-11px;border-radius:12px;background:#fff}
+.cam .msg{position:absolute;left:0;right:0;bottom:90px;text-align:center;z-index:2;color:#fff}
+.cam.ok{box-shadow:0 0 0 22px var(--blue)}
 .void{position:absolute;right:140px;top:180px;width:680px;height:680px}
 .vbox{position:relative;border-radius:34px;overflow:hidden;background:#000;cursor:pointer}
 .vbox video{display:block;width:100%}
 .vbox .play{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .4s}
-.vbox .play span{width:170px;height:170px;border-radius:50%;background:var(--red);color:var(--pink);display:grid;place-items:center;font:900 30px IT;text-transform:uppercase}
+.vbox .play span{width:170px;height:170px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font:900 30px IT;text-transform:uppercase}
 .vbox.playing .play{opacity:0}
 .statbig{font:900 210px/.8 IT;letter-spacing:-.06em}
 .bars .row{margin-top:26px}
 .bars .t{display:flex;justify-content:space-between}
-.bars .tr{height:30px;border-radius:30px;background:rgba(236,28,36,.15);margin-top:10px;overflow:hidden}
-.red .bars .tr{background:rgba(255,195,226,.22)}
-.bars .tr i{display:block;height:100%;border-radius:30px;background:currentColor;width:0;transition:width .9s var(--out)}
+.bars .tr{height:30px;border-radius:30px;background:rgba(14,19,48,.1);margin-top:10px;overflow:hidden}
+.red .bars .tr{background:rgba(244,245,250,.14)}
+.bars .tr i{display:block;height:100%;border-radius:30px;background:var(--blue);width:0;transition:width .9s var(--out)}
 .receipt{background:#fff;color:var(--ink);border-radius:30px;padding:40px 46px;font:600 27px/1.85 ui-monospace,Menlo,monospace;width:900px}
 .receipt .r{display:flex;justify-content:space-between}
-.receipt .hl{background:var(--pink);color:var(--red);font-weight:800;margin:0 -12px;padding:0 12px;border-radius:8px}
+.receipt .hl{background:var(--blue);color:#fff;font-weight:800;margin:0 -12px;padding:0 12px;border-radius:8px}
 .receipt .tot{border-top:3px dashed #ddd;margin-top:12px;padding-top:12px;font-weight:800}
 .phones{display:flex;gap:30px}
 .phones img{width:290px;border-radius:34px;display:block;box-shadow:0 40px 80px rgba(42,6,8,.35)}
 .lad{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;align-items:end}
-.lad .c{border-radius:30px;padding:30px 28px;display:flex;flex-direction:column;gap:14px;background:var(--pink);color:var(--red)}
-.lad .c.ghost{background:transparent;border:4px dashed var(--pink);color:var(--pink)}
+.lad .c{border-radius:30px;padding:30px 28px;display:flex;flex-direction:column;gap:14px;background:var(--blue);color:#fff}
+.lad .c.ghost{background:transparent;border:4px dashed var(--light);color:var(--light)}
 .resp .r{display:flex;justify-content:space-between;padding:20px 0 12px}
-.resp .tr{height:16px;border-radius:16px;background:rgba(255,195,226,.22);overflow:hidden}
-.resp .tr i{display:block;height:100%;background:var(--pink);width:0;transition:width 1.6s var(--out) .9s}
+.resp .tr{height:16px;border-radius:16px;background:rgba(255,255,255,.25);overflow:hidden}
+.resp .tr i{display:block;height:100%;background:#fff;width:0;transition:width 1.6s var(--out) .9s}
 .card{border-radius:30px;padding:30px}
 .ab.browser,.ab.vbox{position:absolute}
-.pinkc{background:var(--pink);color:var(--red)}.redc{background:var(--red);color:var(--pink)}.whitec{background:#fff;color:var(--red)}
+.pinkc{background:var(--light);color:var(--navy)}.redc{background:var(--blue);color:#fff}.whitec{background:#fff;color:var(--navy)}
 </style></head>
 <body>
 <div id="stage">
@@ -179,21 +187,22 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:IT,
   <div class="ab sm fr" style="left:70px;top:520px;width:560px;--d:.2s">For centuries, “yours” meant a name written by hand. To begin, I sign.</div>
   <div class="ab gdo sm fr js-do" style="left:70px;top:660px;--d:.3s"><span>✍ Sign to begin</span></div>
   <div id="sigpad" class="fr" style="--d:.15s"><canvas width="1800" height="1040"></canvas><div class="x">×</div><div class="line"></div><div class="cap xs">Anna Khinchuk · presenter</div></div>
-  <div class="dt" style="width:90px;height:90px;left:820px;top:130px;--d:.5s"></div>
+  <div class="ph round fr" style="left:470px;top:600px;width:240px;height:240px;--d:.4s"><img src="https://images.unsplash.com/photo-1763729805496-b5dbf7f00c79?auto=format&fit=crop&w=500&q=80" alt="Signing a document"></div>
+  <div class="dt" style="width:70px;height:70px;left:820px;top:130px;--d:.5s"></div>
   <div class="ladder xs js-ladder"></div>
  </div>
 </section>
 
 <!-- 03 QUESTION -->
-<section class="slide red" data-id="question" style="--ox:90%;--oy:90%">
+<section class="slide blue" data-id="question" style="--ox:90%;--oy:90%">
  <div class="inner">
   <div class="tag sm"><i></i><i></i>The question</div><div class="pg sm js-n"></div>
   <div class="ab h1" style="left:66px;top:200px;font-size:150px">
    <span class="l"><span>If agents do</span></span><span class="l"><span style="--d:.06s">the shopping,</span></span><span class="l"><span style="--d:.12s">what is left</span></span><span class="l"><span style="--d:.18s">for people?</span></span>
   </div>
-  <div class="ab sm fr" style="right:90px;bottom:90px;width:520px;text-align:right;--d:.5s">Method: speculative design. Not a solution — a provocation. A near future made ordinary enough to question.</div>
-  <div class="dt" style="width:200px;height:200px;right:200px;top:180px;--d:.4s"></div>
-  <div class="dt o" style="width:90px;height:90px;right:150px;top:420px;--d:.55s"></div>
+  <div class="ab sm fr" style="left:70px;bottom:90px;width:620px;--d:.5s">Method: speculative design. Not a solution — a provocation. A near future made ordinary enough to question.</div>
+  <div class="ph cr" style="right:90px;top:150px;width:560px;height:640px;--d:.15s"><img src="https://images.unsplash.com/photo-1601598851547-4302969d0614?auto=format&fit=crop&w=900&q=80" alt="Shopping cart"></div><div class="credit" style="right:96px;top:800px">Photo · Eduardo Soares / Unsplash</div>
+  <div class="dt" style="width:130px;height:130px;right:590px;top:110px;--d:.5s"></div>
  </div>
 </section>
 
@@ -216,19 +225,19 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:IT,
 <!-- 05 WORLD (split) -->
 <section class="slide pink" data-id="world" style="--ox:50%;--oy:50%">
  <div class="inner">
-  <div class="ab duo cr" style="left:0;top:0;width:960px;height:1080px"><img src="media/AR_01_glasses_add_water_to_basket.jpg" alt="" style="height:128%;object-position:60% 0"></div>
-  <div class="ab vert vin mega" style="left:40px;bottom:40px;font-size:150px;color:var(--pink)">Berlin 2030</div>
-  <div class="ab mega" style="left:250px;top:90px;font-size:130px;color:var(--pink)"><span class="l"><span>Change</span></span><span class="l"><span style="--d:.06s">one thing.</span></span></div>
-  <div class="ab h2" style="left:1030px;top:110px;font-size:96px"><span class="l"><span>Your job is</span></span><span class="l"><span style="--d:.06s">not to choose.</span></span><span class="l"><span style="--d:.12s">It’s to</span></span><span class="l"><span style="--d:.18s">sign off.</span></span></div>
-  <div class="ab" style="left:1030px;top:560px;width:820px;display:grid;grid-template-columns:1fr 1fr;gap:34px 40px">
+  <div class="ph cr" style="left:70px;top:70px;width:860px;height:940px"><img src="https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=1200&q=80" alt="Grocery store aisle"></div>
+  <div class="credit" style="left:96px;bottom:90px;color:#fff">Photo · Unsplash</div>
+  <div class="ab vert vin h3" style="left:1000px;bottom:70px;font-size:44px" >Berlin · 2030</div>
+  <div class="ab h2" style="left:1060px;top:110px;font-size:96px"><span class="l"><span>Your job is</span></span><span class="l"><span style="--d:.06s">not to choose.</span></span><span class="l"><span style="--d:.12s">It’s to</span></span><span class="l"><span style="--d:.18s">sign off.</span></span></div>
+  <div class="ab" style="left:1060px;top:560px;width:790px;display:grid;grid-template-columns:1fr 1fr;gap:34px 40px">
    <div class="fr" style="--d:.2s"><div class="h3" style="font-size:40px">Mandate</div><div class="xs" style="margin-top:8px">The rules you give your agent: budget, brands, limits.</div></div>
    <div class="fr" style="--d:.28s"><div class="h3" style="font-size:40px">Sign-off</div><div class="xs" style="margin-top:8px">The gesture that makes an agent’s order legally yours.</div></div>
    <div class="fr" style="--d:.36s"><div class="h3" style="font-size:40px">Sponsored match</div><div class="xs" style="margin-top:8px">A product picked because a store paid the agent.</div></div>
    <div class="fr" style="--d:.44s"><div class="h3" style="font-size:40px">Humans-only shop</div><div class="xs" style="margin-top:8px">A seller that refuses agents. Buying yourself becomes a gesture.</div></div>
   </div>
-  <div class="dt" style="width:110px;height:110px;left:910px;top:860px;--d:.6s;color:var(--red)"></div>
+  <div class="dt" style="width:110px;height:110px;left:870px;top:860px;--d:.6s"></div>
   <div class="dt" style="width:60px;height:60px;right:90px;top:70px;--d:.7s"></div>
-  <div class="dt o" style="width:44px;height:44px;left:1035px;bottom:70px;--d:.8s"></div>
+  
  </div>
 </section>
 
@@ -261,7 +270,7 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:IT,
    <div class="rows"><p><span>Gift for Mila</span><span>€24</span></p><p><span>Mineral water 1L</span><span>€1.39</span></p><p><span>Oat milk 1L ×2</span><span>€2.58</span></p><p><span>Fusilli 500g</span><span>€1.29</span></p></div>
    <button class="tapbtn" id="tapbtn">Sign off all</button><span class="tiny">Review items one by one</span>
   </div></div></div>
-  <div class="dt" style="width:140px;height:140px;right:130px;top:690px;--d:.6s"></div>
+  <div class="ph round fr" style="left:470px;top:690px;width:250px;height:250px;--d:.45s"><img src="https://images.unsplash.com/photo-1509017174183-0b7e0278f1ec?auto=format&fit=crop&w=600&q=80" alt="Paying with a phone"></div>
   <div class="dt o" style="width:70px;height:70px;right:760px;top:120px;--d:.7s"></div>
   <div class="ladder xs js-ladder"></div>
  </div>
@@ -293,8 +302,8 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:IT,
   <div class="tag sm"><i></i><i></i>Mid-term feedback · Prof. Noller</div><div class="pg sm js-n"></div>
   <div class="ab h1" style="left:66px;top:150px;font-size:136px"><span class="l"><span>“Will people</span></span><span class="l"><span style="--d:.06s">still use a phone</span></span><span class="l"><span style="--d:.12s">in 2030?”</span></span></div>
   <div class="ab" style="left:70px;right:70px;bottom:70px;display:grid;grid-template-columns:1fr 1fr;gap:24px">
-   <div class="card redc fr" style="display:grid;grid-template-columns:330px 1fr;gap:30px;align-items:center;--d:.3s"><div class="duo" style="height:186px;border-radius:20px"><img src="media/Chrome_02_permission_popup_dont_ask_again.jpg" alt=""></div><div><div class="xs">Answer 1 · 2028</div><div class="h3" style="margin-top:10px;font-size:46px">Agent in the browser</div></div></div>
-   <div class="card redc fr" style="display:grid;grid-template-columns:330px 1fr;gap:30px;align-items:center;--d:.4s"><div class="duo" style="height:186px;border-radius:20px"><img src="media/AR_02_nod_to_sign_off.jpg" alt=""></div><div><div class="xs">Answer 2 · 2030</div><div class="h3" style="margin-top:10px;font-size:46px">AR glasses at home</div></div></div>
+   <div class="card redc fr" style="display:grid;grid-template-columns:330px 1fr;gap:30px;align-items:center;--d:.3s"><div class="ph" style="position:relative;height:186px;border-radius:20px"><img src="media/Chrome_02_permission_popup_dont_ask_again.jpg" alt=""></div><div><div class="xs">Answer 1 · 2028</div><div class="h3" style="margin-top:10px;font-size:46px">Agent in the browser</div></div></div>
+   <div class="card redc fr" style="display:grid;grid-template-columns:330px 1fr;gap:30px;align-items:center;--d:.4s"><div class="ph" style="position:relative;height:186px;border-radius:20px"><img src="media/AR_02_nod_to_sign_off.jpg" alt=""></div><div><div class="xs">Answer 2 · 2030</div><div class="h3" style="margin-top:10px;font-size:46px">AR glasses at home</div></div></div>
   </div>
   <div class="dt" style="width:130px;height:130px;right:180px;top:170px;--d:.5s"></div>
  </div>
@@ -368,7 +377,7 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:IT,
    <div class="h3 fr js-rv-text" style="--d:.35s">Most people approve without opening the list.</div>
    <div class="sm fr" style="margin-top:30px;--d:.45s">A “12 for 11” deal and a paid placement were added for you. Everything fit your mandate — so every approval is valid.</div>
   </div>
-  <div class="dt" style="width:160px;height:160px;right:110px;bottom:90px;--d:.6s"></div>
+  <div class="ph cr" style="right:70px;top:150px;width:330px;height:240px;--d:.3s"><img src="https://images.unsplash.com/photo-1536939459926-301728717817?auto=format&fit=crop&w=700&q=80" alt="Water bottles"></div>
  </div>
 </section>
 
@@ -380,7 +389,7 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:IT,
   <div class="ab sm fr" style="left:70px;top:460px;width:560px;--d:.2s">No button anymore. The camera watches your head. One small nod is enough.</div>
   <div class="ab gdo sm fr js-do" style="left:70px;top:600px;--d:.3s"><span>↓ Nod to continue</span></div>
   <div class="cam fr" id="cam" style="--d:.15s"><video id="camv" autoplay muted playsinline></video><div class="meter"><i id="meter"></i></div><div class="msg sm" id="cammsg">Starting camera…</div></div>
-  <div class="dt o" style="width:120px;height:120px;right:80px;top:110px;--d:.6s"></div>
+  <div class="ph round fr" style="left:620px;top:640px;width:220px;height:220px;--d:.45s;z-index:2"><img src="https://images.unsplash.com/photo-1483412468200-72182dbbc544?auto=format&fit=crop&w=500&q=80" alt="Eyeglasses"></div>
   <div class="ladder xs js-ladder"></div>
  </div>
 </section>
@@ -402,7 +411,7 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:IT,
 </section>
 
 <!-- 16 LIVE DEMO -->
-<section class="slide red" data-id="demo" style="--ox:50%;--oy:50%">
+<section class="slide blue" data-id="demo" style="--ox:50%;--oy:50%">
  <div class="inner">
   <div class="tag sm"><i></i><i></i>Live demo</div><div class="pg sm js-n"></div>
   <div class="ab mega" style="left:62px;top:220px;font-size:330px"><span class="l"><span>Pasta</span></span><span class="l"><span style="--d:.08s">tonight?</span></span></div>
@@ -434,7 +443,7 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:IT,
   <div class="ab mega" style="left:62px;top:170px;font-size:270px"><span class="l"><span>Nothing.</span></span></div>
   <div class="ab sm fr" style="left:70px;top:440px;width:560px;--d:.2s">No device. No gesture. The next slides play by themselves — I already agreed.</div>
   <div class="ab gdo sm fr js-do" style="left:70px;top:600px;--d:.3s"><span>◌ Continuing without you…</span></div>
-  <svg class="void" viewBox="0 0 680 680"><circle cx="340" cy="340" r="320" fill="none" stroke="#FFC3E2" stroke-width="4" stroke-dasharray="6 14" opacity=".5"/><circle id="voidc" cx="340" cy="340" r="320" fill="none" stroke="#FFC3E2" stroke-width="14" stroke-linecap="round" stroke-dasharray="2011" stroke-dashoffset="2011" transform="rotate(-90 340 340)"/></svg>
+  <svg class="void" viewBox="0 0 680 680"><circle cx="340" cy="340" r="320" fill="none" stroke="#F4F5FA" stroke-width="4" stroke-dasharray="6 14" opacity=".5"/><circle id="voidc" cx="340" cy="340" r="320" fill="none" stroke="#2F5BFF" stroke-width="14" stroke-linecap="round" stroke-dasharray="2011" stroke-dashoffset="2011" transform="rotate(-90 340 340)"/></svg>
   <div class="ladder xs js-ladder"></div>
  </div>
 </section>
@@ -460,7 +469,7 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:IT,
 </section>
 
 <!-- 20 FINAL -->
-<section class="slide red" data-id="final" data-phase="end" style="--ox:50%;--oy:50%">
+<section class="slide blue" data-id="final" data-phase="end" style="--ox:50%;--oy:50%">
  <div class="inner">
   <div class="tag sm"><i></i><i></i>Claim declined</div>
   <div class="ab mega" style="left:62px;top:150px;font-size:250px"><span class="l"><span>Who</span></span><span class="l"><span style="--d:.07s">signed</span></span><span class="l"><span style="--d:.14s">off?</span></span></div>
@@ -553,7 +562,7 @@ function gestureDone(k) {
 }
 (() => {
   const pad = $('#sigpad'), cv = $('canvas', pad), ctx = cv.getContext('2d'); let down = false, last = null, ink = 0;
-  ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#EC1C24'; ctx.lineWidth = 9;
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#2F5BFF'; ctx.lineWidth = 9;
   const pos = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * cv.width, (e.clientY - r.top) / r.height * cv.height]; };
   pad.addEventListener('pointerdown', (e) => { down = true; last = pos(e); pad.setPointerCapture(e.pointerId); });
   pad.addEventListener('pointermove', (e) => { if (!down) return; const p = pos(e); ctx.beginPath(); ctx.moveTo(...last); ctx.lineTo(...p); ctx.stroke(); ink += Math.hypot(p[0] - last[0], p[1] - last[1]); last = p; });
