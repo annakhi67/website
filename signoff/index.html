@@ -126,8 +126,15 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:IT,
 .perm button{flex:1;height:60px;border-radius:30px;border:0;font:900 20px IT;text-transform:uppercase;cursor:pointer}
 .perm .a{background:var(--blue);color:#fff}.perm .b{background:#eceef6;color:var(--ink)}
 .cam{position:absolute;right:120px;top:170px;width:700px;height:700px;border-radius:50%;overflow:hidden;background:var(--ink)}
+.cam .nodring{position:absolute;inset:60px;border-radius:50%;border:3px dashed rgba(255,255,255,.35);animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cam .nodhead{position:absolute;left:50%;top:50%;width:210px;height:260px;margin:-170px 0 0 -105px;border-radius:50% 50% 46% 46%;background:#fff;perspective:400px;transform-origin:50% 90%}
+.cam .nodhead i{position:absolute;left:30px;right:30px;top:96px;height:36px;border-radius:18px;background:var(--navy)}
+.cam:not(.ok) .nodhead{animation:hint 2.4s ease-in-out infinite}
+@keyframes hint{0%,70%,100%{transform:none}80%{transform:translateY(16px)}90%{transform:none}}
+.cam.ok{background:var(--blue)}
 .cam video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);filter:grayscale(1) contrast(1.2)}
-.cam::after{content:"";position:absolute;inset:0;background:var(--blue);mix-blend-mode:multiply}
+
 .cam .meter{position:absolute;left:50%;top:50%;width:22px;height:200px;margin:-100px 0 0 -11px;border-radius:12px;background:rgba(255,255,255,.3);z-index:2}
 .cam .meter i{position:absolute;left:0;right:0;top:50%;height:22px;margin-top:-11px;border-radius:12px;background:#fff}
 .cam .msg{position:absolute;left:0;right:0;bottom:90px;text-align:center;z-index:2;color:#fff}
@@ -386,9 +393,9 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:IT,
  <div class="inner">
   <div class="tag sm"><i></i><i></i>Gesture 4 / 5 · 2030 · Glasses</div>
   <div class="ab mega" style="left:62px;top:170px;font-size:300px"><span class="l"><span>A nod.</span></span></div>
-  <div class="ab sm fr" style="left:70px;top:460px;width:560px;--d:.2s">No button anymore. The camera watches your head. One small nod is enough.</div>
+  <div class="ab sm fr" style="left:70px;top:460px;width:560px;--d:.2s">No button anymore. The glasses watch your head. One small nod is enough.</div>
   <div class="ab gdo sm fr js-do" style="left:70px;top:600px;--d:.3s"><span>↓ Nod to continue</span></div>
-  <div class="cam fr" id="cam" style="--d:.15s"><video id="camv" autoplay muted playsinline></video><div class="meter"><i id="meter"></i></div><div class="msg sm" id="cammsg">Starting camera…</div></div>
+  <div class="cam fr" id="cam" style="--d:.15s;cursor:pointer" onclick="nodDetected()"><div class="nodring"></div><div id="nodhead" class="nodhead"><i></i></div><div class="msg sm" id="cammsg">Waiting for a nod…</div></div>
   <div class="ph round fr" style="left:620px;top:640px;width:220px;height:220px;--d:.45s;z-index:2"><img src="https://images.unsplash.com/photo-1483412468200-72182dbbc544?auto=format&fit=crop&w=500&q=80" alt="Eyeglasses"></div>
   <div class="ladder xs js-ladder"></div>
  </div>
@@ -494,8 +501,8 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:IT,
   <div><b>←</b> previous slide</div>
   <div><b>F</b> fullscreen</div>
   <div><b>K</b> play / pause video</div>
-  <div><b>N</b> fake a nod</div>
-  <div><b>[ ]</b> nod sensitivity</div>
+  <div><b>N / → / clicker</b> nod on the nod slide</div>
+  
   <div><b>P</b> pause auto-play</div>
   <div><b>R</b> reset audience results</div>
   <div><b>H</b> close help</div>
@@ -571,35 +578,15 @@ function gestureDone(k) {
 })();
 $('#tapbtn').addEventListener('pointerdown', (e) => { const b = e.currentTarget, r = b.getBoundingClientRect(), s = document.createElement('span'); s.className = 'rp'; const z = b.offsetWidth; s.style.width = s.style.height = z + 'px'; s.style.left = ((e.clientX - r.left) / r.width * b.offsetWidth - z / 2) + 'px'; s.style.top = ((e.clientY - r.top) / r.height * b.offsetHeight - z / 2) + 'px'; b.appendChild(s); setTimeout(() => s.remove(), 800); gestureDone('tap'); });
 $('#allowbtn').addEventListener('click', () => gestureDone('allow'));
-const NOD = { stream: null, prev: null, pos: 0, armed: 0, thr: 2.6, raf: 0 };
-async function camStart() {
-  const msg = $('#cammsg');
-  try {
-    if (!NOD.stream) NOD.stream = await navigator.mediaDevices.getUserMedia({ video: { width: 320, height: 240, facingMode: 'user' }, audio: false });
-    $('#camv').srcObject = NOD.stream; msg.textContent = 'Nod once ↓'; NOD.prev = null; NOD.pos = 0;
-    const c = document.createElement('canvas'); c.width = 64; c.height = 48; const x = c.getContext('2d', { willReadFrequently: true });
-    const loop = () => {
-      NOD.raf = requestAnimationFrame(loop);
-      const v = $('#camv'); if (v.readyState < 2) return;
-      x.drawImage(v, 0, 0, 64, 48); const d = x.getImageData(16, 0, 32, 48).data; const prof = new Float32Array(48);
-      for (let yy = 0; yy < 48; yy++) { let s = 0; for (let xx = 0; xx < 32; xx++) { const i = (yy * 32 + xx) * 4; s += d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11; } prof[yy] = s / 32; }
-      if (NOD.prev) {
-        let best = 0, bv = 1e9;
-        for (let s = -5; s <= 5; s++) { let e = 0; for (let yy = 6; yy < 42; yy++) e += Math.abs(prof[yy] - NOD.prev[yy + s]); if (e < bv) { bv = e; best = s; } }
-        NOD.pos = NOD.pos * 0.86 + best;
-        $('#meter').style.transform = `translateY(${Math.max(-90, Math.min(90, NOD.pos * 16))}px)`;
-        const now = performance.now();
-        if (Math.abs(NOD.pos) > NOD.thr && !NOD.armed) { NOD.armed = now; NOD.sign = Math.sign(NOD.pos); }
-        if (NOD.armed && now - NOD.armed > 1200) NOD.armed = 0;
-        if (NOD.armed && Math.sign(NOD.pos) === -NOD.sign && Math.abs(NOD.pos) > NOD.thr * 0.6 && now - NOD.armed > 120) { NOD.armed = 0; nodDetected(); }
-      }
-      NOD.prev = prof;
-    };
-    cancelAnimationFrame(NOD.raf); loop();
-  } catch (e) { msg.textContent = 'No camera — press N'; }
+function camStart() { const c = $('#cam'); c.classList.remove('ok'); $('#cammsg').textContent = 'Waiting for a nod…'; }
+function camStop() {}
+function nodDetected() {
+  if (cur().dataset.gesture !== 'nod' || cur()._done) return;
+  const c = $('#cam'); c.classList.add('ok');
+  $('#nodhead').animate([{ transform: 'translateY(0) rotateX(0)' }, { transform: 'translateY(46px) rotateX(28deg)' }, { transform: 'translateY(0) rotateX(0)' }], { duration: 520, easing: 'cubic-bezier(.3,0,.2,1)' });
+  setTimeout(() => { $('#cammsg').textContent = 'Nod detected'; }, 380);
+  setTimeout(() => gestureDone('nod'), 450);
 }
-function camStop() { cancelAnimationFrame(NOD.raf); }
-function nodDetected() { if (cur().dataset.gesture !== 'nod') return; $('#cam').classList.add('ok'); $('#cammsg').textContent = 'Nod detected'; gestureDone('nod'); }
 let voidT = 0;
 function startVoid() { const c = $('#voidc'); const t0 = performance.now(); cancelAnimationFrame(voidT); const f = () => { const p = Math.min(1, (performance.now() - t0) / 3200); c.setAttribute('stroke-dashoffset', 2011 * (1 - p)); if (p < 1) voidT = requestAnimationFrame(f); else gestureDone('none'); }; f(); }
 
@@ -634,7 +621,7 @@ function go(i, force) {
 function armAuto(sec) { const a = $('#auto'); a.style.transition = 'none'; a.style.width = '0'; requestAnimationFrame(() => requestAnimationFrame(() => { a.style.transition = `width ${sec}s linear`; a.style.width = '100%'; })); autoT = setTimeout(() => go(idx + 1, true), sec * 1000); }
 addEventListener('keydown', (e) => {
   const k = e.key;
-  if (k === 'ArrowRight' || k === ' ' || k === 'PageDown') { e.preventDefault(); go(idx + 1, e.shiftKey); }
+  if (k === 'ArrowRight' || k === ' ' || k === 'PageDown') { e.preventDefault(); if (cur().dataset.gesture === 'nod' && !cur()._done && !e.shiftKey) { nodDetected(); return; } go(idx + 1, e.shiftKey); }
   else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); go(idx - 1, true); }
   else if (k === 'f' || k === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
   else if (k === 'k' || k === 'K') { const v = $('video', cur()); if (v) v.paused ? v.play() : v.pause(); }
@@ -642,7 +629,7 @@ addEventListener('keydown', (e) => {
   else if (k === 'p' || k === 'P') { autoPaused = !autoPaused; clearTimeout(autoT); const a = $('#auto'); const w = getComputedStyle(a).width; a.style.transition = 'none'; a.style.width = w; if (!autoPaused && cur().dataset.auto) armAuto(+cur().dataset.auto); }
   else if (k === 'h' || k === 'H') $('#help').classList.toggle('on');
   else if (k === 'r' || k === 'R') { if (confirm('Reset all audience results and start a new session?')) { session = Date.now(); localStorage.setItem('signoff-session', session); D.joined.clear(); D.consent.clear(); D.terms.clear(); D.votes.clear(); render(); LIVE.send({ t: 'phase', p: 'reset' }); } }
-  else if (k === '[') NOD.thr = Math.max(1, NOD.thr - .3); else if (k === ']') NOD.thr += .3;
+  
 });
 document.fonts.ready.then(() => go(Math.max(1, parseInt(location.hash.slice(1)) || 1) - 1, true));
 </script>
