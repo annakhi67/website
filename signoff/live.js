@@ -24,18 +24,18 @@
     return false;
   }
   function parse(txt) { try { return JSON.parse(txt); } catch (e) { return null; } }
-  let es = null, status = 'idle', onStatus = () => {};
+  let es = null, lastT = 0, status = 'idle', onStatus = () => {};
   function setStatus(s) { status = s; onStatus(s); }
   function listen(cb) {
     listeners.push(cb);
     if (MOCK) { setStatus('live'); return; }
     if (es) return;
-    const open = () => {
-      es = new EventSource(BASE + '/sse');
+    function open() {
+      es = new EventSource(BASE + '/sse' + (lastT ? '?since=' + lastT : ''));
       es.onopen = () => setStatus('live');
-      es.onerror = () => { setStatus('reconnecting'); };
+      es.onerror = () => { setStatus('reconnecting'); if (es.readyState === 2) { es = null; setTimeout(open, 2000); } };
       es.onmessage = (e) => {
-        const m = parse(e.data); if (!m || m.event !== 'message') return;
+        const m = parse(e.data); if (!m || m.event !== 'message') return; if (m.time) lastT = m.time;
         const o = parse(m.message); if (o) listeners.forEach((f) => f(o));
       };
     };

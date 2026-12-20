@@ -165,6 +165,10 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:IT,
 .resp .tr i{display:block;height:100%;background:#fff;width:0;transition:width 1.6s var(--out) .9s}
 .card{border-radius:30px;padding:30px}
 .ab.browser,.ab.vbox{position:absolute}
+#vo{position:fixed;inset:0;background:#000;z-index:60;display:none;align-items:center;justify-content:center}
+#vo.on{display:flex}
+#vo video{width:100%;height:100%;object-fit:contain;background:#000}
+#vox{position:fixed;right:24px;top:22px;z-index:61;font:800 16px IT;text-transform:uppercase;letter-spacing:.03em;color:#fff;background:rgba(47,91,255,.92);border:0;border-radius:30px;padding:14px 22px;cursor:pointer}
 .logos{display:flex;gap:10px;margin-bottom:26px}
 .logos .lg{width:64px;height:64px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 6px 18px rgba(14,19,48,.18)}
 .logos img{width:38px;height:38px;object-fit:contain;display:block}
@@ -426,6 +430,8 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:IT,
   <div class="tag sm"><i></i><i></i>Live demo</div><div class="pg sm js-n"></div>
   <div class="ab mega" style="left:62px;top:220px;font-size:330px"><span class="l"><span>Pasta</span></span><span class="l"><span style="--d:.08s">tonight?</span></span></div>
   <div class="ab sm fr" style="right:90px;bottom:120px;width:520px;text-align:right;--d:.5s">I put on the “glasses” and ask one of you a question. Watch what my nod does.</div>
+  <button class="ab gdo sm fr" id="tdbtn" style="left:70px;bottom:120px;--d:.6s;background:#fff;color:var(--blue);border-color:#fff;cursor:pointer;font:inherit"><span>▶ Start live demo · TouchDesigner</span></button>
+  <div class="ab xs" id="tdmsg" style="left:76px;bottom:80px;opacity:.8"></div>
   <div class="mq h3" style="bottom:20px;opacity:.35"><div>· Signed off · €41.20 · nod detected · review time 0.3 s · Signed off · €41.20 · nod detected · review time 0.3 s · Signed off · €41.20 · nod detected · review time 0.3 s · Signed off · €41.20 · nod detected · review time 0.3 s </div></div>
   <div class="dt" style="width:180px;height:180px;right:200px;top:160px;--d:.5s"></div>
  </div>
@@ -496,6 +502,7 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:IT,
 </section>
 
 </div>
+<div id="vo"><video id="vov" controls playsinline></video><button id="vox">✕ Exit full screen</button></div>
 <div id="bar"></div><div id="auto"></div>
 <div id="net">live: connecting</div>
 <div id="help"><div>
@@ -503,10 +510,11 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:IT,
   <div><b>Shift + →</b> skip a gesture</div>
   <div><b>←</b> previous slide</div>
   <div><b>F</b> fullscreen</div>
-  <div><b>K</b> play / pause video</div>
+  <div><b>K / click</b> open video full screen · in video: ← → seek 5 s, Space pause, Esc exit</div>
   <div><b>N / → / clicker</b> nod on the nod slide</div>
   
   <div><b>P</b> pause auto-play</div>
+  <div><b>D</b> start the TouchDesigner demo (slide 16)</div>
   <div><b>R</b> reset audience results</div>
   <div><b>H</b> close help</div>
 </div></div>
@@ -594,7 +602,23 @@ let voidT = 0;
 function startVoid() { const c = $('#voidc'); const t0 = performance.now(); cancelAnimationFrame(voidT); const f = () => { const p = Math.min(1, (performance.now() - t0) / 3200); c.setAttribute('stroke-dashoffset', 2011 * (1 - p)); if (p < 1) voidT = requestAnimationFrame(f); else gestureDone('none'); }; f(); }
 
 /* ---------- videos ---------- */
-$$('.vbox').forEach((b) => { const v = $('video', b); b.onclick = () => (v.paused ? v.play() : v.pause()); v.onplay = () => b.classList.add('playing'); v.onpause = () => b.classList.remove('playing'); v.onended = () => b.classList.remove('playing'); });
+async function startTD() {
+  const m = $('#tdmsg'); m.textContent = 'Starting TouchDesigner demo…';
+  try { await fetch('http://localhost:9988/start?t=' + Date.now(), { mode: 'no-cors', cache: 'no-store' }); m.textContent = 'Demo window opened · press Esc in TouchDesigner to close'; }
+  catch (e) { m.textContent = 'TouchDesigner is not open — open Critical_Design.toe first'; }
+}
+$('#tdbtn').addEventListener('click', startTD);
+const VO = { el: $('#vo'), v: $('#vov'), open: false };
+function openVideo(src) {
+  VO.open = true; VO.v.src = src; VO.el.classList.add('on');
+  const fsEl = document.documentElement;
+  if (!document.fullscreenElement && fsEl.requestFullscreen) fsEl.requestFullscreen().catch(() => {});
+  VO.v.currentTime = 0; VO.v.play().catch(() => {});
+}
+function closeVideo() { VO.v.pause(); VO.el.classList.remove('on'); VO.open = false; }
+$('#vox').onclick = closeVideo;
+VO.v.onended = closeVideo;
+$$('.vbox').forEach((b) => { const v = $('video', b); b.onclick = () => openVideo(v.getAttribute('src')); });
 
 /* ---------- navigation ---------- */
 let idx = -1, autoT = null, autoPaused = false, prevT = null;
@@ -624,12 +648,21 @@ function go(i, force) {
 function armAuto(sec) { const a = $('#auto'); a.style.transition = 'none'; a.style.width = '0'; requestAnimationFrame(() => requestAnimationFrame(() => { a.style.transition = `width ${sec}s linear`; a.style.width = '100%'; })); autoT = setTimeout(() => go(idx + 1, true), sec * 1000); }
 addEventListener('keydown', (e) => {
   const k = e.key;
+  if (VO.open) {
+    e.preventDefault();
+    if (k === 'Escape' || k === 'x' || k === 'X') closeVideo();
+    else if (k === ' ' || k === 'k' || k === 'K') VO.v.paused ? VO.v.play() : VO.v.pause();
+    else if (k === 'ArrowRight') VO.v.currentTime = Math.min(VO.v.duration || 0, VO.v.currentTime + 5);
+    else if (k === 'ArrowLeft') VO.v.currentTime = Math.max(0, VO.v.currentTime - 5);
+    return;
+  }
   if (k === 'ArrowRight' || k === ' ' || k === 'PageDown') { e.preventDefault(); if (cur().dataset.gesture === 'nod' && !cur()._done && !e.shiftKey) { nodDetected(); return; } go(idx + 1, e.shiftKey); }
   else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); go(idx - 1, true); }
   else if (k === 'f' || k === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
-  else if (k === 'k' || k === 'K') { const v = $('video', cur()); if (v) v.paused ? v.play() : v.pause(); }
+  else if (k === 'k' || k === 'K') { const v = $('video', cur()); if (v) openVideo(v.getAttribute('src')); }
   else if (k === 'n' || k === 'N') { if (cur().dataset.gesture === 'nod') nodDetected(); }
   else if (k === 'p' || k === 'P') { autoPaused = !autoPaused; clearTimeout(autoT); const a = $('#auto'); const w = getComputedStyle(a).width; a.style.transition = 'none'; a.style.width = w; if (!autoPaused && cur().dataset.auto) armAuto(+cur().dataset.auto); }
+  else if ((k === 'd' || k === 'D') && cur().dataset.id === 'demo') startTD();
   else if (k === 'h' || k === 'H') $('#help').classList.toggle('on');
   else if (k === 'r' || k === 'R') { if (confirm('Reset all audience results and start a new session?')) { session = Date.now(); localStorage.setItem('signoff-session', session); D.joined.clear(); D.consent.clear(); D.terms.clear(); D.votes.clear(); render(); LIVE.send({ t: 'phase', p: 'reset' }); } }
   

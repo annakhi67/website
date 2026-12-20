@@ -108,6 +108,7 @@ body{display:flex;flex-direction:column;min-height:100dvh;padding:max(18px,env(s
   <div class="ok">✓</div>
   <div class="big">You’re in.</div>
   <p class="mut">Look at the big screen. Your phone will ask you something later.</p>
+  <button class="btn ghost" id="openShop" style="margin-top:28px">Open my weekly shop</button>
 </section>
 
 <!-- declined -->
@@ -221,6 +222,16 @@ function onMsg(o) {
 }
 LIVE.listen(onMsg);
 LIVE.send({ t: 'hello', id: ID });
+$('openShop').onclick = () => { S.phase = 'vote'; route(); };
+function syncPhase() {
+  return LIVE.history(3 * 3600).then((h) => {
+    const ph = h.filter((o) => o.t === 'phase'); const last = ph[ph.length - 1];
+    if (last && last.p !== 'reset' && last.p !== S.phase) { S.phase = last.p; route(); }
+  });
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) syncPhase(); });
+addEventListener('focus', syncPhase); addEventListener('pageshow', syncPhase);
+setInterval(() => { if (!document.hidden && S.consent && !S.vote) syncPhase(); }, 15000);
 LIVE.history(3 * 3600).then((h) => {
   const ph = h.filter((o) => o.t === 'phase'); const last = ph[ph.length - 1];
   if (last && last.p !== 'reset') { S.phase = last.p; route(); }
