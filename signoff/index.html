@@ -178,7 +178,7 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:IT,
 <div id="stage">
 
 <!-- 01 TITLE -->
-<section class="slide red" data-id="title" style="--ox:75%;--oy:40%">
+<section class="slide red" data-id="title" data-phase="consent" style="--ox:75%;--oy:40%">
  <div class="inner">
   <div class="tag sm"><i></i><i></i>Critical (UX) Design · Final · Winter 2026</div>
   <div class="pg sm">Anna Khinchuk</div>
@@ -519,6 +519,7 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:IT,
   <div><b>H</b> close help</div>
 </div></div>
 
+<script src="mqtt.min.js"></script>
 <script src="live.js"></script>
 <script>
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -556,7 +557,7 @@ function render() {
   $('.js-rv-text').textContent = vs.length ? `${rv} of ${vs.length} opened the list. ${ap} approved.` : 'Most people approve without opening the list.';
   $('.js-you').textContent = allowed.length ? `${allowed.length} tapped “Allow” in ${fmtS(ms)}` : 'tapped “Allow”';
 }
-LIVE.onStatus = (s) => { $('#net').textContent = 'live: ' + (s === 'live' ? 'connected' : s); };
+LIVE.onStatus = (s) => { $('#net').textContent = 'live: ' + (s === 'live' ? 'connected' : s === 'idle' ? 'connecting' : s); };
 LIVE.listen(ingest);
 LIVE.history(Math.max(60, (Date.now() - session) / 1000 + 5)).then((h) => h.forEach(ingest));
 render();
@@ -664,7 +665,7 @@ addEventListener('keydown', (e) => {
   else if (k === 'p' || k === 'P') { autoPaused = !autoPaused; clearTimeout(autoT); const a = $('#auto'); const w = getComputedStyle(a).width; a.style.transition = 'none'; a.style.width = w; if (!autoPaused && cur().dataset.auto) armAuto(+cur().dataset.auto); }
   else if ((k === 'd' || k === 'D') && cur().dataset.id === 'demo') startTD();
   else if (k === 'h' || k === 'H') $('#help').classList.toggle('on');
-  else if (k === 'r' || k === 'R') { if (confirm('Reset all audience results and start a new session?')) { session = Date.now(); localStorage.setItem('signoff-session', session); D.joined.clear(); D.consent.clear(); D.terms.clear(); D.votes.clear(); render(); LIVE.send({ t: 'phase', p: 'reset' }); } }
+  else if (k === 'r' || k === 'R') { if (confirm('Reset all audience results and start a new session?')) { session = Date.now(); localStorage.setItem('signoff-session', session); D.joined.clear(); D.consent.clear(); D.terms.clear(); D.votes.clear(); render(); LIVE.send({ t: 'phase', p: 'reset' }); setTimeout(() => LIVE.send({ t: 'phase', p: 'consent' }), 400); } }
   
 });
 document.fonts.ready.then(() => go(Math.max(1, parseInt(location.hash.slice(1)) || 1) - 1, true));
